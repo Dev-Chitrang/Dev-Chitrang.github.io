@@ -4,36 +4,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chitrang Potdar | Backend Engineer and Applied AI Portfolio (Python, FastAPI, Flask, APIs, AWS)</title>
+  <title>Chitrang Potdar | Backend Engineer · Applied AI Portfolio (Python, Rust, FastAPI, Flask, AWS)</title>
 
   <link rel="icon" href="/favicon.ico" />
 
   <!-- SEO Meta -->
   <meta name="description"
-    content="Backend Engineer and Applied AI Portfolio — Python developer specializing in FastAPI, Flask, REST APIs, AWS, CI/CD, and AI-powered backend systems. Explore projects, APIs, and production-ready systems." />
+    content="Backend Engineer · Applied AI Portfolio — Python & Rust developer specializing in FastAPI, Flask, REST APIs, AWS, CI/CD, and AI-powered backend systems. Explore projects, APIs, and production-ready systems." />
   <meta name="keywords"
-    content="Chitrang Potdar, Backend Engineer and Applied AI, Python Developer, Rust, FastAPI, Flask, REST API, AWS, Docker, CI/CD, Redis, PostgreSQL, Pune, India" />
+    content="Chitrang Potdar, Backend Engineer, Applied AI, Python Developer, Rust, FastAPI, Flask, REST API, AWS, Docker, CI/CD, Redis, PostgreSQL, LangGraph, MCP, Pune, India" />
   <meta name="author" content="Chitrang Potdar" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://dev-chitrang.github.io/" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Chitrang Potdar — Backend Engineer and Applied AI Portfolio | Python, APIs, AWS" />
+  <meta property="og:title" content="Chitrang Potdar — Backend Engineer · Applied AI Portfolio | Python, Rust, APIs, AWS" />
   <meta property="og:description"
-    content="Backend Engineer and Applied AI specializing in Python, REST APIs, and AI-powered backend systems on AWS." />
+    content="Backend Engineer · Applied AI specializing in Python, Rust, REST APIs, and AI-powered backend systems on AWS." />
   <meta property="og:url" content="https://dev-chitrang.github.io/" />
   <meta property="og:image" content="https://dev-chitrang.github.io/images/og-preview.png" />
   <meta property="og:site_name" content="Chitrang Potdar — Portfolio" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Chitrang Potdar — Backend Engineer and Applied AI Portfolio Preview" />
+  <meta property="og:image:alt" content="Chitrang Potdar — Backend Engineer · Applied AI Portfolio Preview" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Chitrang Potdar — Backend Engineer and Applied AI Portfolio" />
+  <meta name="twitter:title" content="Chitrang Potdar — Backend Engineer · Applied AI Portfolio" />
   <meta name="twitter:description"
-    content="Backend Engineer and Applied AI specializing in Python, REST APIs, and AI-powered backend systems on AWS." />
+    content="Backend Engineer · Applied AI specializing in Python, Rust, REST APIs, and AI-powered backend systems on AWS." />
   <meta name="twitter:image" content="https://dev-chitrang.github.io/images/og-preview.png" />
 
   <!-- Structured Data -->
@@ -42,7 +42,7 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Chitrang Potdar",
-    "jobTitle": "Backend Engineer and Applied AI",
+    "jobTitle": "Backend Engineer · Applied AI",
     "url": "https://dev-chitrang.github.io/",
     "email": "potdarchitrang4@gmail.com",
     "sameAs": [
@@ -54,7 +54,7 @@
       "addressLocality": "Pune",
       "addressCountry": "IN"
     },
-    "knowsAbout": ["Python", "REST APIs", "FastAPI", "Flask", "Docker", "AWS", "CI/CD", "Redis", "PostgreSQL", "AI Agents", "SQL", "Rust"]
+    "knowsAbout": ["Python", "Rust", "JavaScript", "SQL", "FastAPI", "Flask", "REST APIs", "Celery", "RBAC", "Multi-tenancy", "PostgreSQL", "Redis", "LangChain", "LangGraph", "MCP", "LlamaIndex", "Claude API", "OpenCV", "AWS", "Docker", "GitHub Actions", "Grafana", "Loki", "Promtail", "Pytest", "Playwright"]
   }
   </script>
 
@@ -368,6 +368,12 @@
       opacity: 1;
       transform: none;
       transition-delay: 0.35s;
+    }
+
+    .reveal-stagger.visible>*:nth-child(7) {
+      opacity: 1;
+      transform: none;
+      transition-delay: 0.42s;
     }
 
     /* ── HERO ── */
@@ -1033,7 +1039,7 @@
 
     .tl-cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 1rem;
       overflow: hidden;
       max-height: 0;
@@ -1053,6 +1059,8 @@
       border-radius: var(--r);
       padding: 1.25rem;
       transition: border-color 0.18s ease, transform 0.18s ease;
+      display: flex;
+      flex-direction: column;
     }
 
     [data-theme="light"] .domain-card {
@@ -1092,7 +1100,8 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.35rem;
-      margin-top: 0.9rem;
+      margin-top: auto;
+      padding-top: 0.9rem;
     }
 
     .contrib-label {
@@ -1296,6 +1305,13 @@
     .proj-features li .kw {
       color: var(--text);
       font-weight: 500;
+    }
+
+    .proj-features li .metric {
+      color: var(--accent);
+      font-weight: 500;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.76rem;
     }
 
     /* ── RESEARCH ── */
@@ -1898,7 +1914,6 @@
         grid-template-columns: 1fr;
       }
 
-      /* fix: enough room for 3 stacked cards */
       .timeline {
         padding-left: 1.5rem;
       }
@@ -1972,7 +1987,7 @@
     <div class="section-inner hero-content">
       <div class="hero-grid">
         <div>
-          <p class="hero-eyebrow">// backend engineer and applied ai · pune, india</p>
+          <p class="hero-eyebrow">// backend engineer · applied ai · pune, india</p>
           <h1 class="hero-name">Chitrang<br /><span>Potdar</span></h1>
           <p class="hero-tagline" id="hero-tagline"><span id="typewriter-text"></span><span
               class="typewriter-cursor"></span></p>
@@ -2067,31 +2082,31 @@
           <div class="about-tag">Open to work</div>
         </div>
         <div class="about-text">
-          <p>Backend engineer who starts with the problem, not the tool. I focus on choosing the right architecture and
-            the right amount of complexity, so systems stay maintainable long after release.</p>
-          <p>I like owning the full lifecycle, from schema to deployment: REST APIs, async workflows and AI-integrated
-            services built for real operational use. AI is most useful to me when it complements engineering judgment.
-          </p>
-          <p>Outside of work, I build projects around AI agents and systems programming.</p>
+          <p>Backend engineer who starts from the <strong>core problem</strong> and picks the simplest architecture that
+            holds up, so systems stay maintainable long after release.</p>
+          <p>I design <strong>correctness, security, concurrency, and failure modes</strong> in from the first schema,
+            and own the full lifecycle from design to deployment. I build AI features as <strong>structured, cost-aware
+              workflows</strong> rather than one-shot prompts.</p>
+          <p>Outside of work, I build projects around multi-agent AI tooling and systems programming in Rust.</p>
 
           <div class="about-stats">
             <div>
-              <div class="stat-num" id="experience-stat">&sim;1</div>
+              <div class="stat-num" id="experience-stat">1+ Year</div>
               <div class="stat-label">Experience</div>
             </div>
             <div>
-              <div class="stat-num" data-count-target="3" data-count-suffix="">3</div>
+              <div class="stat-num" data-count-target="5" data-count-suffix="">5</div>
               <div class="stat-label">Production Systems Built</div>
             </div>
           </div>
           <div class="focus-areas">
             <div class="focus-title">Focus Areas</div>
             <div class="focus-list">
-              <span class="focus-chip">Backend Architecture &amp; API Design</span>
+              <span class="focus-chip">Backend Architecture &amp; Multi-Tenancy</span>
+              <span class="focus-chip">Security, RBAC &amp; Hybrid Encryption</span>
+              <span class="focus-chip">Structured, Cost-Aware AI Workflows</span>
+              <span class="focus-chip">Multi-Agent &amp; MCP Server Development</span>
               <span class="focus-chip">CI/CD &amp; Deployment Workflows</span>
-              <span class="focus-chip">AI/LLM Backend Integrations</span>
-              <span class="focus-chip">System Design for Backend Applications</span>
-              <span class="focus-chip">MCP Server Development</span>
               <span class="focus-chip">Observability &amp; Monitoring</span>
             </div>
           </div>
@@ -2107,81 +2122,91 @@
       <h2 class="section-title reveal">What I <span>work with</span></h2>
       <div class="skills-grid reveal-stagger">
         <div class="skill-group">
-          <div class="skill-group-label">Backend <span style="margin-left:auto;font-size:0.6rem;color:var(--muted)">11
+          <div class="skill-group-label">Languages <span style="margin-left:auto;font-size:0.6rem;color:var(--muted)">4
               skills</span></div>
           <div class="skill-pills">
-            <span class="pill">Python</span>
-            <span class="pill">Rust</span>
-            <span class="pill">Flask</span>
-            <span class="pill">FastAPI</span>
-            <span class="pill">REST APIs</span>
-            <span class="pill">JWT Auth</span>
-            <span class="pill">2FA / OTP</span>
-            <span class="pill">Redis</span>
-            <span class="pill">Celery</span>
-            <span class="pill">System Design</span>
-            <span class="pill">OAuth</span>
+            <span class="pill key-term">Python</span>
+            <span class="pill key-term">Rust</span>
+            <span class="pill">JavaScript</span>
+            <span class="pill">SQL</span>
           </div>
         </div>
         <div class="skill-group">
-          <div class="skill-group-label">Databases <span style="margin-left:auto;font-size:0.6rem;color:var(--muted)">5
-              skills</span></div>
+          <div class="skill-group-label">Backend / Systems <span
+              style="margin-left:auto;font-size:0.6rem;color:var(--muted)">11 skills</span></div>
           <div class="skill-pills">
-            <span class="pill">PostgreSQL</span>
-            <span class="pill">MS SQL Server</span>
+            <span class="pill key-term">FastAPI</span>
+            <span class="pill key-term">Flask</span>
+            <span class="pill">REST APIs</span>
+            <span class="pill">Celery</span>
+            <span class="pill">RBAC</span>
+            <span class="pill">Multi-tenancy</span>
+            <span class="pill">Rate Limiting</span>
+            <span class="pill">Hybrid Encryption (AES/RSA)</span>
+            <span class="pill">RESP2 Protocol</span>
+            <span class="pill">Tokio</span>
+            <span class="pill">Node.js</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Databases &amp; Caching <span
+              style="margin-left:auto;font-size:0.6rem;color:var(--muted)">5 skills</span></div>
+          <div class="skill-pills">
+            <span class="pill key-term">PostgreSQL</span>
+            <span class="pill key-term">Redis</span>
             <span class="pill">Schema Design</span>
             <span class="pill">Indexing</span>
             <span class="pill">Query Optimisation</span>
           </div>
         </div>
         <div class="skill-group">
-          <div class="skill-group-label">DevOps &amp; Cloud <span
-              style="margin-left:auto;font-size:0.6rem;color:var(--muted)">10 skills</span></div>
+          <div class="skill-group-label">AI &amp; Agent Frameworks <span
+              style="margin-left:auto;font-size:0.6rem;color:var(--muted)">8 skills</span></div>
           <div class="skill-pills">
-            <span class="pill">Docker</span>
+            <span class="pill key-term">LangChain</span>
+            <span class="pill key-term">LangGraph</span>
+            <span class="pill key-term">MCP</span>
+            <span class="pill">LlamaIndex</span>
+            <span class="pill">Claude API</span>
+            <span class="pill">Prompt Engineering</span>
+            <span class="pill">OpenCV</span>
+            <span class="pill">Pillow</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Cloud &amp; DevOps <span
+              style="margin-left:auto;font-size:0.6rem;color:var(--muted)">5 skills</span></div>
+          <div class="skill-pills">
+            <span class="pill key-term">AWS (EC2, S3)</span>
+            <span class="pill key-term">Docker</span>
             <span class="pill">GitHub Actions</span>
             <span class="pill">CI/CD</span>
-            <span class="pill">AWS EC2</span>
-            <span class="pill">AWS Lambda</span>
-            <span class="pill">AWS S3</span>
-            <span class="pill">API Gateway</span>
-            <span class="pill">Grafana</span>
-            <span class="pill">Loki</span>
-            <span class="pill">Promtail</span>
+            <span class="pill">Linux</span>
           </div>
         </div>
         <div class="skill-group">
-          <div class="skill-group-label">Testing <span style="margin-left:auto;font-size:0.6rem;color:var(--muted)">4
-              skills</span></div>
+          <div class="skill-group-label">Integrations <span
+              style="margin-left:auto;font-size:0.6rem;color:var(--muted)">7 skills</span></div>
           <div class="skill-pills">
-            <span class="pill">Pytest</span>
-            <span class="pill">Unit Testing</span>
-            <span class="pill">Coverage Reporting</span>
-            <span class="pill">Playwright</span>
+            <span class="pill">Firebase Admin</span>
+            <span class="pill">Google OAuth</span>
+            <span class="pill">Facebook OAuth</span>
+            <span class="pill">FCM</span>
+            <span class="pill">Web Push (VAPID)</span>
+            <span class="pill">SendGrid</span>
+            <span class="pill">Vimeo</span>
           </div>
         </div>
         <div class="skill-group">
-          <div class="skill-group-label">AI / LLM <span style="margin-left:auto;font-size:0.6rem;color:var(--muted)">6
-              skills</span></div>
-          <div class="skill-pills">
-            <span class="pill">LangChain</span>
-            <span class="pill">LangGraph</span>
-            <span class="pill">MCP</span>
-            <span class="pill">LangSmith</span>
-            <span class="pill">Claude API</span>
-            <span class="pill">LlamaIndex</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <div class="skill-group-label">Languages &amp; Tools <span
+          <div class="skill-group-label">Observability &amp; Testing <span
               style="margin-left:auto;font-size:0.6rem;color:var(--muted)">6 skills</span></div>
           <div class="skill-pills">
-            <span class="pill">Python</span>
-            <span class="pill">SQL</span>
-            <span class="pill">JavaScript</span>
-            <span class="pill">Git</span>
-            <span class="pill">Postman</span>
-            <span class="pill">Linux</span>
+            <span class="pill key-term">Grafana</span>
+            <span class="pill">Loki</span>
+            <span class="pill">Promtail</span>
+            <span class="pill">LangSmith</span>
+            <span class="pill key-term">Pytest</span>
+            <span class="pill">Playwright</span>
           </div>
         </div>
       </div>
@@ -2195,12 +2220,12 @@
       <h2 class="section-title reveal">Where I've <span>worked</span></h2>
       <div class="timeline">
         <!-- Current Role -->
-        <div class="timeline-item reveal">
+        <div class="timeline-item open reveal" data-count-experience="true">
           <div class="tl-dot"></div>
           <div class="tl-header" onclick="toggleTl(this)">
             <div>
               <div class="tl-title-row">
-                <div class="tl-role">Backend Engineer and Applied AI <span class="current-badge">Current</span></div>
+                <div class="tl-role">Backend Engineer · Applied AI <span class="current-badge">Current</span></div>
                 <div class="tl-caret" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
                     stroke-linejoin="round">
@@ -2208,11 +2233,12 @@
                   </svg>
                 </div>
               </div>
-              <div class="tl-company">ArrayPointer Pvt. Ltd.</div>
+              <div class="tl-company">ArrayPointer Pvt. Ltd., Pune</div>
             </div>
             <div class="tl-date">Oct 2025 – Present</div>
           </div>
-          <div class="tl-cards">
+          <div class="tl-cards open">
+            <!-- Project 1: Investment Operations Platform -->
             <div class="domain-card">
               <div style="display:flex;gap:6px;margin-bottom:0.8rem;align-items:center">
                 <span style="width:10px;height:10px;border-radius:50%;background:#ff5f57"></span>
@@ -2223,79 +2249,157 @@
               </div>
               <div class="domain-card-tag">🏦 Backend · Investment Ops</div>
               <div class="domain-card-title">Investment Operations Platform</div>
-              <div class="domain-card-desc">Multi-tenant Flask backend for investment operations, combining isolated
-                portfolio workflows, financial APIs, operational automation, and domain-aware integrations.</div>
+              <div class="domain-card-desc">Multi-tenant backend with query-level data isolation across users,
+                portfolios, and organizations, combining Mutual Fund &amp; PMS portfolio reviews, CRM, task workflows,
+                automated imports, and domain-aware MCP tooling.</div>
               <div class="contrib-label">Key Contributions</div>
               <ul class="contrib-list">
-                <li>Built a <span class="kw">multi-tenant Flask backend</span> with query-level isolation across users,
-                  portfolios, and organizations on a shared PostgreSQL schema; cached sessions in <span
-                    class="kw">Redis</span> and maintained <span class="metric">80%+</span> <span
-                    class="kw">Pytest</span> coverage.</li>
-                <li>Developed <span class="kw">REST APIs</span> for portfolio review, rejected-order tracking, and
-                  financial calculators; integrated the <span class="kw">Jira API</span> to create issues from
-                  application events.</li>
-                <li>Implemented <span class="kw">granular RBAC</span>, mapping features to selected domains, with roles
-                  assigned to users
-                  containing features and their level of access (Create, Read, Update and Delete).</li>
-                <li>Automated NSE rejected-order processing with Python API integrations and <span
-                    class="kw">Playwright</span>-driven client workflows, saving approximately <span class="metric">2–3
-                    hours/week</span>.</li>
-                <li>Set up <span class="kw">Promtail</span>, <span class="kw">Loki</span>, and <span
-                    class="kw">Grafana</span> for structured service-health and error monitoring, and exposed
-                  investment data to LLM clients through a business-terminology <span class="kw">MCP server</span>.</li>
-                <li>Added asynchronous email delivery with <span class="kw">Redis + Celery</span> and VAPID-based
-                  real-time single-user <span class="kw">Web Push</span> alerts, plus hierarchical task ownership and
-                  access control, task reporting, employee performance analytics, CRM workflows, authenticated
-                  session tracking, and task/CRM API restrictions enforcing workflow and availability rules with
-                  calendar views for holidays, meetings, and out-of-office schedules.</li>
+                <li>Architected a <span class="kw">multi-tenant backend</span> with query-level data isolation across
+                  users, portfolios, and organizations on a shared PostgreSQL schema; added <span class="kw">Redis</span>
+                  session caching and sustained <span class="metric">80%+</span> <span class="kw">Pytest</span>
+                  coverage. Built the end-to-end Dockerized CI/CD pipeline, with a scale plan of one Docker instance per
+                  organization.</li>
+                <li>Built portfolio review for <span class="kw">Mutual Funds and PMS</span> with family-level views (a
+                  family head sees all members' data, with member filters), plus client-facing APIs so end clients can
+                  view their portfolios and the tasks raised against them.</li>
+                <li>Built a <span class="kw">JIRA-style task system</span> with comments, attachments, and activity
+                  tracking, PDF/Excel export, and auto-generated MoM delivered to clients; added <span
+                    class="kw">CRM</span> for clients and leads with dedicated CRM tasks, and three exportable report
+                  types (CRM, Task, Employee).</li>
+                <li>Automated <span class="kw">InvestWell mutual fund imports</span> (4 files: Schemes, All ARNs, CAS,
+                  Transactions) and PMS data collection using <span class="kw">Playwright</span> and web scraping,
+                  saving <span class="metric">~1.5–2 hrs/week</span> and putting MF and PMS holdings in one client view
+                  for portfolio analysis.</li>
+                <li>Built an <span class="kw">NSE rejected-order tracker</span> (NSE APIs, DB storage, searchable UI,
+                  reorder/cancel marking with comments, status, and priority), replacing a <span class="metric">~5-minute</span>
+                  manual lookup per order.</li>
+                <li>Implemented <span class="kw">5-level RBAC</span> (User → Role → Feature → Sub-Feature → CRUD action)
+                  with session tracking, feature-scoped API keys for future AI integrations, compliance checks (Nominee,
+                  KYC, FATCA), certification tracking, <span class="kw">Web Push</span>, and meeting reminders.</li>
+                <li>Set up <span class="kw">Promtail → Loki → Grafana</span> observability and a domain-specific <span
+                    class="kw">MCP server</span> that exposes platform data to LLM clients using business terminology.
+                </li>
               </ul>
-              <div class="domain-card-stack"><span class="stack-chip">Flask</span><span
-                  class="stack-chip">PostgreSQL</span><span class="stack-chip">Redis</span><span
-                  class="stack-chip">Docker</span><span class="stack-chip">GitHub Actions</span><span
-                  class="stack-chip">AWS EC2</span><span class="stack-chip">Grafana</span><span
-                  class="stack-chip">Loki</span><span class="stack-chip">Promtail</span><span
-                  class="stack-chip">Pytest</span><span class="stack-chip">Playwright</span><span
-                  class="stack-chip">Celery</span><span class="stack-chip">MCP</span><span class="stack-chip">Web Push
-                  (VAPID)</span></div>
+              <div class="domain-card-stack">
+                <span class="stack-chip">Flask</span>
+                <span class="stack-chip">PostgreSQL</span>
+                <span class="stack-chip">Redis</span>
+                <span class="stack-chip">Celery</span>
+                <span class="stack-chip">Docker</span>
+                <span class="stack-chip">GitHub Actions</span>
+                <span class="stack-chip">AWS EC2</span>
+                <span class="stack-chip">Playwright</span>
+                <span class="stack-chip">Grafana</span>
+                <span class="stack-chip">Loki</span>
+                <span class="stack-chip">Promtail</span>
+                <span class="stack-chip">Pytest</span>
+              </div>
             </div>
+
+            <!-- Project 2: AI Exam Evaluation System + CRM -->
+            <div class="domain-card">
+              <div style="display:flex;gap:6px;margin-bottom:0.8rem;align-items:center">
+                <span style="width:10px;height:10px;border-radius:50%;background:#ff5f57"></span>
+                <span style="width:10px;height:10px;border-radius:50%;background:#ffbd2e"></span>
+                <span style="width:10px;height:10px;border-radius:50%;background:#28c840"></span>
+                <span style="font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--muted);margin-left:0.5rem">🤖
+                  Applied AI · Computer Vision</span>
+              </div>
+              <div class="domain-card-tag">🤖 Applied AI · EdTech</div>
+              <div class="domain-card-title">AI Exam Evaluation System + CRM</div>
+              <div class="domain-card-desc">Human-in-the-loop AI grading pipeline that evaluates answer sheets,
+                renders teacher-style annotated images, generates per-question feedback, and powers B2B/B2C CRM
+                operations.</div>
+              <div class="contrib-label">Key Contributions</div>
+              <ul class="contrib-list">
+                <li>Building a <span class="kw">human-in-the-loop AI evaluation system</span> that grades answer sheets,
+                  renders annotated images the way a teacher marks a paper, and generates per-question summaries for
+                  students (in development).</li>
+                <li>Cut evaluation cost from <span class="metric">₹6–7 to ₹1.20</span> per test (<span
+                    class="metric">~80%</span>; 2 input and 2 output images) by analyzing images with <span
+                    class="kw">OpenCV</span> first, sending only the extracted data to the LLM, and having <span
+                    class="kw">Pillow</span> render the annotations from the model's instructions, with prompt
+                  engineering and batching.</li>
+                <li>Built the <span class="kw">CRM</span> for B2B and B2C customers.</li>
+              </ul>
+              <div class="domain-card-stack">
+                <span class="stack-chip">Python</span>
+                <span class="stack-chip">OpenCV</span>
+                <span class="stack-chip">Pillow</span>
+                <span class="stack-chip">LLM APIs</span>
+                <span class="stack-chip">AWS EC2</span>
+              </div>
+            </div>
+
+            <!-- Project 3: Government-Backed Social Platform -->
             <div class="domain-card">
               <div style="display:flex;gap:6px;margin-bottom:0.8rem;align-items:center">
                 <span style="width:10px;height:10px;border-radius:50%;background:#ff5f57"></span>
                 <span style="width:10px;height:10px;border-radius:50%;background:#ffbd2e"></span>
                 <span style="width:10px;height:10px;border-radius:50%;background:#28c840"></span>
                 <span style="font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--muted);margin-left:0.5rem">🌍
-                  Backend · Social Platform</span>
+                  Backend Lead · Social Platform</span>
               </div>
               <div class="domain-card-tag">🌍 Backend Lead · Social Platform</div>
-              <div class="domain-card-title">MahaNRI – NRI Community Platform</div>
-              <div class="domain-card-desc">Maharashtra Government-related social platform for the NRI community,
-                with multiple applications built on a common backend.</div>
+              <div class="domain-card-title">Government-Backed Social Platform</div>
+              <div class="domain-card-desc">Maharashtra Government-related social platform for the NRI community
+                unifying Super-Admin, Government Officials, and General User apps on a single encrypted backend.</div>
               <div class="contrib-label">Key Contributions</div>
               <ul class="contrib-list">
-                <li>Developed <span class="kw">backend services</span> for multiple applications sharing a common
-                  backend.</li>
-                <li>Designed <span class="kw">REST APIs</span> and coordinated API contracts and integration
-                  requirements
-                  across frontend and backend teams.</li>
-                <li>Provided <span class="kw">technical and project leadership</span> across developers and interns
-                  through task breakdown, guidance, code reviews, PR management, and merge decisions.</li>
-                <li>Participated in <span class="kw">client discussions</span> to clarify requirements, translated
-                  product needs into backend tasks, and managed deployments and database migrations across modules.</li>
-                <li>Implemented <span class="kw">Firebase-based OTP verification</span> with backend token validation
-                  via the
-                  <span class="kw">firebase-admin SDK</span>, plus <span class="kw">Google OAuth</span> and
-                  <span class="kw">Facebook OAuth</span> sign-in.
+                <li><span class="kw">Backend lead</span> for a Maharashtra Government-related social platform for the
+                  NRI community: three applications (Super-Admin, Government Officials, General User) on one shared
+                  backend, including a help-request workflow. Set up the initial architecture, converted requirements
+                  into backend logic, delegated tasks, led two developers, ran code reviews, and owned bug fixes, code
+                  quality, and deployments.</li>
+                <li>Implemented backend <span class="kw">hybrid AES/RSA payload encryption</span> (client session key
+                  unwrapped with the server's RSA private key, then used to decrypt requests and encrypt responses),
+                  <span class="kw">Redis</span>-based user- and IP-level rate limiting, and XSS and SQL injection
+                  protection.
                 </li>
-                <li>Built <span class="kw">LinkedIn-style search</span> returning grouped results across People, Posts,
-                  Organizations, and Events.</li>
-                <li>Performed <span class="kw">testing and bug fixes</span> across the platform.</li>
+                <li>Researched and applied <span class="kw">GDPR-driven</span> design and deployment decisions.</li>
+                <li>Built <span class="kw">Firebase OTP verification</span> with backend token validation
+                  (firebase-admin), <span class="kw">Google and Facebook OAuth</span>, <span class="kw">FCM</span> push
+                  notifications, and LinkedIn-style grouped search across People, Posts, Organizations, and Events.</li>
               </ul>
-              <div class="domain-card-stack"><span class="stack-chip">Backend Services</span><span
-                  class="stack-chip">REST APIs</span><span class="stack-chip">API Contracts</span><span
-                  class="stack-chip">Code Reviews</span><span class="stack-chip">Deployments</span><span
-                  class="stack-chip">Database Migrations</span><span class="stack-chip">Firebase Auth</span><span
-                  class="stack-chip">OAuth</span><span class="stack-chip">Search</span></div>
+              <div class="domain-card-stack">
+                <span class="stack-chip">FastAPI</span>
+                <span class="stack-chip">PostgreSQL</span>
+                <span class="stack-chip">Redis</span>
+                <span class="stack-chip">Firebase</span>
+              </div>
             </div>
+
+            <!-- Project 4: Stock Analysis and Decision System -->
+            <div class="domain-card">
+              <div style="display:flex;gap:6px;margin-bottom:0.8rem;align-items:center">
+                <span style="width:10px;height:10px;border-radius:50%;background:#ff5f57"></span>
+                <span style="width:10px;height:10px;border-radius:50%;background:#ffbd2e"></span>
+                <span style="width:10px;height:10px;border-radius:50%;background:#28c840"></span>
+                <span style="font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--muted);margin-left:0.5rem">📈
+                  Quant &amp; Data Pipeline</span>
+              </div>
+              <div class="domain-card-tag">📈 Backend · Quantitative Analytics</div>
+              <div class="domain-card-title">Stock Analysis and Decision System</div>
+              <div class="domain-card-desc">Automated equity screening and backtesting engine covering 2,100+ Indian
+                equities and ETFs across multi-indicator momentum and all-weather strategies.</div>
+              <div class="contrib-label">Key Contributions</div>
+              <ul class="contrib-list">
+                <li>Architected the backend and database and built the <span class="kw">daily data-preparation
+                    automation</span> and the <span class="kw">strategy backtesting engine</span>, implementing the
+                  client's analysis logic in code.</li>
+                <li>Covers <span class="metric">2,100+</span> stocks with up to <span class="metric">5 years</span> of
+                  history across Bees, Nifty 500, and Nifty 750 universes; ranks stocks by confidence from <span
+                    class="metric">10 indicators</span> (DEMA, RSI, and others) and drives buy/sell strategies for
+                  all-weather and momentum modes.</li>
+              </ul>
+              <div class="domain-card-stack">
+                <span class="stack-chip">Python</span>
+                <span class="stack-chip">PostgreSQL</span>
+                <span class="stack-chip">Automation</span>
+              </div>
+            </div>
+
+            <!-- Project 5: LMS/CMS Platform -->
             <div class="domain-card">
               <div style="display:flex;gap:6px;margin-bottom:0.8rem;align-items:center">
                 <span style="width:10px;height:10px;border-radius:50%;background:#ff5f57"></span>
@@ -2305,31 +2409,29 @@
                   Backend · LMS/CMS</span>
               </div>
               <div class="domain-card-tag">🎓 Backend · LMS/CMS</div>
-              <div class="domain-card-title">Jaro Education – LMS &amp; CMS Platform</div>
-              <div class="domain-card-desc">Modular-monolithic LMS/CMS backend using FastAPI and PostgreSQL, built
-                for <span class="metric">10K+</span> students at approximately <span class="metric">300 RPS</span>, with
-                SendGrid email-verified authentication.
-              </div>
+              <div class="domain-card-title">LMS/CMS Platform</div>
+              <div class="domain-card-desc">FastAPI and PostgreSQL learning and content management backend supporting
+                verified onboarding, video streaming, and S3-backed certificates.</div>
               <div class="contrib-label">Key Contributions</div>
               <ul class="contrib-list">
-                <li>Designed a modular-monolithic <span class="kw">LMS/CMS backend</span> with <span
-                    class="kw">FastAPI</span> and <span class="kw">PostgreSQL</span>, supporting <span
-                    class="metric">10K+</span> students at approximately <span class="metric">300 RPS</span>, with
-                  SendGrid email-verified authentication.</li>
-                <li>Built admin-side course creation and student-management modules, integrating <span
-                    class="kw">Vimeo</span> for video upload and streaming.</li>
-                <li>Developed student-facing APIs for course access and certificate retrieval, with <span class="kw">AWS
-                    S3</span> backing certificate storage.</li>
+                <li>Built backend APIs for an <span class="kw">LMS/CMS</span>: email-verified authentication (<span
+                    class="kw">SendGrid</span>), admin course and student management with <span class="kw">Vimeo</span>
+                  video integration, and student-facing course access and certificate retrieval backed by <span
+                    class="kw">AWS S3</span>.</li>
               </ul>
-              <div class="domain-card-stack"><span class="stack-chip">FastAPI</span><span
-                  class="stack-chip">PostgreSQL</span><span class="stack-chip">Vimeo</span><span class="stack-chip">AWS
-                  S3</span><span class="stack-chip">Modular Monolith</span></div>
+              <div class="domain-card-stack">
+                <span class="stack-chip">FastAPI</span>
+                <span class="stack-chip">PostgreSQL</span>
+                <span class="stack-chip">SendGrid</span>
+                <span class="stack-chip">Vimeo</span>
+                <span class="stack-chip">AWS S3</span>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Internship -->
-        <div class="timeline-item reveal">
+        <!-- Internship (Excluded from Experience Count) -->
+        <div class="timeline-item reveal" data-count-experience="false">
           <div class="tl-dot"></div>
           <div class="tl-header" onclick="toggleTl(this)">
             <div>
@@ -2409,29 +2511,28 @@
 
         <div class="project-card" onclick="window.open('https://github.com/Dev-Chitrang/SOLID-Agent-Harness','_blank')">
           <div class="project-title">SOLID-Agent-Harness — Multi-Agent Code Analysis CLI</div>
-          <div class="project-date">June 2026<a
+          <div class="project-date">Multi-Agent CLI · Node.js<a
               href="https://github.com/Dev-Chitrang/SOLID-Agent-Harness/actions/workflows/ci.yml" target="_blank"
               class="ci-badge" onclick="event.stopPropagation()"><span class="ci-badge-dot"></span>CI passing</a></div>
-          <div class="project-desc">Registry-driven CLI tool running 6 LangGraph workflows (SOLID audit, bug sweep,
-            docs,
-            README generation, review, explain) individually or as 5 composite pipelines that fan out the individual
-            graphs in parallel with a barrier-joined summary node.</div>
+          <div class="project-desc">Language-agnostic CLI platform running structured, graph-based LLM workflows for
+            repository analysis, documentation generation, and code quality across six commands and five composite
+            pipelines.</div>
           <ul class="proj-features">
-            <li>Designed an <span class="kw">Agent → Critic → conditional-retry loop</span> per graph (score-gated, max
-              3
-              iterations) using LangGraph's StateGraph and addConditionalEdges — replaced earlier thin-wrapper graphs
-              with
-              patterns that actually justify a graph framework over plain async/await</li>
-            <li>Built a <span class="kw">provider abstraction</span> (OpenAI, Anthropic, Gemini, NVIDIA) swappable
-              without
-              touching graph code; document-aware nodes detect existing reports and switch between generate/update mode;
-              diff-aware writes skip unchanged output</li>
-            <li>Diagnosed and fixed a <span class="kw">Node.js 18 incompatibility</span> (transitive dependency using an
-              ES2024 regex flag) by isolating the failure across CI matrix versions, traced to ora/inquirer majors,
-              resolved by rebaselining to Node 20+</li>
+            <li>Built a <span class="kw">language-agnostic CLI platform</span> that runs structured, graph-based LLM
+              workflows for repository analysis, documentation generation, and code quality: <span class="metric">six
+                commands</span> (audit, bugs, docs, readme, review, explain) plus <span class="metric">five composite
+                workflows</span>.</li>
+            <li>Implemented a <span class="kw">critic-loop pattern</span> per graph (Agent → Critic → conditional retry)
+              that exits on a quality-score threshold or iteration cap, improving reliability over single-pass agent
+              calls.</li>
+            <li>Designed composite commands using <span class="kw">LangGraph parallel fan-out</span> with a barrier-join
+              summary node, running multiple analysis graphs concurrently and synthesizing one executive report.</li>
+            <li>Built a <span class="kw">provider-abstraction layer</span> (OpenAI, Anthropic, Gemini, NVIDIA) swappable
+              without changing graph code, and <span class="kw">registry-driven command dispatch</span> so a new command
+              ships with a folder and a registry entry alone.</li>
           </ul>
-          <div class="project-stack"><span class="stack-chip">LangChain</span><span
-              class="stack-chip">LangGraph</span><span class="stack-chip">Node.js</span></div>
+          <div class="project-stack"><span class="stack-chip">Node.js</span><span
+              class="stack-chip">LangChain</span><span class="stack-chip">LangGraph</span></div>
           <a href="https://github.com/Dev-Chitrang/SOLID-Agent-Harness" target="_blank" class="project-github"
             onclick="event.stopPropagation()">
             <svg viewBox="0 0 24 24" fill="currentColor">
@@ -2442,7 +2543,43 @@
           </a>
         </div>
 
-        <div class="project-card">
+        <div class="project-card" onclick="window.open('https://github.com/Dev-Chitrang/Redis-In-Rust','_blank')">
+          <div class="project-title">Redis Clone in Rust — Async In-Memory Key-Value Server</div>
+          <div class="project-date">Systems Project · Rust &amp; Tokio</div>
+          <div class="project-desc">Async TCP in-memory key-value server in Rust implementing RESP2, sharded RwLock
+            concurrency, typed data structures, Pub/Sub, and batched group-commit AOF durability.</div>
+          <ul class="proj-features">
+            <li>Built an <span class="kw">async TCP in-memory key-value server</span> implementing <span
+                class="kw">RESP2</span> (pipelined and fragmented frames) over a <span class="metric">64-shard</span>
+              RwLock keyspace with deadlock-free ordered multi-shard locking, sustaining up to <span
+                class="metric">~11.8K write RPS</span> multi-threaded.</li>
+            <li>Implemented <span class="kw">typed storage</span> (String, Hash, List, Set, and a size-augmented
+              AVL-tree SortedSet for <span class="metric">O(log n)</span> rank lookups), lazy plus background TTL
+              expiration, and channel/glob-pattern Pub/Sub.</li>
+            <li>Engineered <span class="kw">AOF durability</span> with startup replay and tail repair, atomic <span
+                class="kw">BGREWRITEAOF</span> compaction, and a batched group-commit writer (1 ms / 64-op) that raised
+              synchronous always-fsync write throughput <span class="metric">9.37×</span> (up to <span
+                class="metric">1,774 RPS</span> at 50 clients) and cut P99 latency <span class="metric">85.1%</span>
+              (336 ms → 50.1 ms).</li>
+            <li>Built a <span class="kw">Python end-to-end suite</span> (redis-py and raw sockets) validating
+              concurrency and atomicity, plus a <span class="metric">1,080-run</span> redis-benchmark harness sweeping
+              execution modes, client counts, pipeline depths, and AOF policies.</li>
+          </ul>
+          <div class="project-stack"><span class="stack-chip">Rust</span><span class="stack-chip">Tokio</span><span
+              class="stack-chip">RESP2</span><span class="stack-chip">Docker</span><span class="stack-chip">Python
+              (E2E testing)</span></div>
+          <a href="https://github.com/Dev-Chitrang/Redis-In-Rust" target="_blank" rel="noopener noreferrer"
+            class="project-github" onclick="event.stopPropagation()">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12" />
+            </svg>
+            <span>github.com/Dev-Chitrang/Redis-In-Rust</span>
+          </a>
+        </div>
+
+        <div class="project-card"
+          onclick="window.open('https://github.com/Dev-Chitrang/Productivity-SaaS-Ful-Stack-App','_blank')">
           <div class="project-title">Unified Workspace — Full-Stack Productivity Suite</div>
           <div class="project-date">Productivity platform<a
               href="https://github.com/Dev-Chitrang/Productivity-SaaS-Ful-Stack-App/actions/workflows/ci.yml"
@@ -2466,46 +2603,16 @@
           <div class="project-stack"><span class="stack-chip">FastAPI</span><span class="stack-chip">React</span><span
               class="stack-chip">PostgreSQL</span><span class="stack-chip">Redis</span><span
               class="stack-chip">Celery</span><span class="stack-chip">Docker</span></div>
-          <div style="display:flex;gap:0.6rem;margin-top:0.6rem">
-            <a href="https://github.com/Dev-Chitrang/Productivity-SaaS-Ful-Stack-App" target="_blank"
-              rel="noopener noreferrer" class="project-github">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12" />
-              </svg>
-              <span>github.com/Dev-Chitrang/Productivity-SaaS-Ful-Stack-App</span>
-            </a>
-          </div>
-        </div>
-        <div class="project-card" onclick="window.open('https://github.com/Dev-Chitrang/Redis-In-Rust','_blank')">
-          <div class="project-title">Redis Clone in Rust — RESP2 Server</div>
-          <div class="project-date">Systems project · Rust</div>
-          <div class="project-desc">Redis-inspired TCP server in Rust and Tokio implementing a subset of Redis over
-            RESP2, with append-only-file persistence. Works with redis-cli and redis-py.</div>
-          <ul class="proj-features">
-            <li><span class="kw">Async TCP server</span> with one Tokio task per connection; RESP2 parser handles
-              pipelined and fragmented input with hard limits (<span class="metric">10,000</span> array elements, <span
-                class="metric">16 MiB</span> bulk strings).</li>
-            <li><span class="kw">64-shard keyspace</span> behind an operation gate for multi-key commands; <span
-                class="kw">single</span> (serialized) and <span class="kw">multi</span> (parallel) execution modes
-              chosen at launch.</li>
-            <li>Typed store (strings, hashes, lists, sets, sorted sets on a <span class="kw">rank-indexed AVL
-                tree</span>) with lazy plus background TTL expiry and Pub/Sub with glob patterns.</li>
-            <li><span class="kw">AOF persistence</span> with configurable fsync, startup replay, incomplete-tail
-              recovery and <span class="kw">BGREWRITEAOF</span> compaction; Python end-to-end suite checks concurrency,
-              atomicity and recovery in both modes.</li>
-          </ul>
-          <div class="project-stack"><span class="stack-chip">Rust</span><span class="stack-chip">Tokio</span><span
-              class="stack-chip">RESP2</span><span class="stack-chip">Docker</span></div>
-          <a href="https://github.com/Dev-Chitrang/Redis-In-Rust" target="_blank" rel="noopener noreferrer"
-            class="project-github" onclick="event.stopPropagation()">
+          <a href="https://github.com/Dev-Chitrang/Productivity-SaaS-Ful-Stack-App" target="_blank"
+            rel="noopener noreferrer" class="project-github" onclick="event.stopPropagation()">
             <svg viewBox="0 0 24 24" fill="currentColor">
               <path
                 d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12" />
             </svg>
-            <span>github.com/Dev-Chitrang/Redis-In-Rust</span>
+            <span>github.com/Dev-Chitrang/Productivity-SaaS-Ful-Stack-App</span>
           </a>
         </div>
+
       </div>
     </div>
   </section>
@@ -2542,11 +2649,11 @@
       <div class="edu-cert-grid reveal">
         <div class="edu-card">
           <div class="edu-card-label">🎓 Education</div>
-          <div class="edu-cgpa" data-count-target="8.65" data-count-suffix="">8.65</div>
+          <div class="edu-cgpa" data-count-target="8.56" data-count-suffix="">8.56</div>
           <div class="edu-cgpa-label">CGPA</div>
           <div class="edu-degree">B.E. Computer Engineering</div>
           <div class="edu-uni">Savitribai Phule Pune University, Pune</div>
-          <div class="edu-period">Jun 2021 – Jun 2025</div>
+          <div class="edu-period">2021 – 2025</div>
         </div>
         <div class="cert-stack">
           <div class="cert-card">
@@ -2574,9 +2681,8 @@
       <div class="contact-inner">
         <p class="section-label reveal">// 07 · contact</p>
         <h2 class="section-title reveal" style="margin-bottom:1rem;">Let's <span>connect</span></h2>
-        <p class="contact-sub reveal">Open to Backend Engineer and Applied AI roles. If you're building something
-          interesting in
-          Backend, APIs, or AI-powered systems — I'd love to hear about it.</p>
+        <p class="contact-sub reveal">Open to Backend Engineer · Applied AI roles. If you're building something
+          interesting in Backend, APIs, or AI-powered systems — I'd love to hear about it.</p>
         <div class="contact-grid reveal-stagger">
           <a href="mailto:potdarchitrang4@gmail.com" class="contact-item">
             <div class="contact-icon">✉️</div>
@@ -2631,7 +2737,7 @@
   <footer class="site-footer">
     Built with ♥ by <span>Chitrang Potdar</span> · Hosted on GitHub Pages
     <div style="margin-top:0.5rem;font-size:0.62rem">
-      <span style="color:var(--accent)">●</span> Available for Backend Engineer and Applied AI roles · Pune, India
+      <span style="color:var(--accent)">●</span> Available for Backend Engineer · Applied AI roles · Pune, India
     </div>
   </footer>
 
@@ -2719,18 +2825,18 @@
       cards.classList.toggle('open', !isOpen);
 
       if (!isOpen) {
-        // opening — measure real content height instead of a hardcoded cap
         setCardsHeight(cards);
       } else {
         cards.style.maxHeight = '0px';
       }
     }
 
-    // Recompute open card height on resize/orientation change so reflowed
-    // text (e.g. rotating a phone) never gets clipped either.
-    window.addEventListener('resize', () => {
+    // Initialize height for any pre-opened timeline item and recompute on resize
+    function initOpenTimelineHeights() {
       document.querySelectorAll('.timeline-item.open .tl-cards').forEach(setCardsHeight);
-    });
+    }
+    window.addEventListener('load', initOpenTimelineHeights);
+    window.addEventListener('resize', initOpenTimelineHeights);
 
     // Coin flip
     function flipCoin(wrap) {
@@ -2799,7 +2905,14 @@
     function updateExperienceStat() {
       const experienceStat = document.getElementById('experience-stat');
       if (!experienceStat) return;
-      const durations = Array.from(document.querySelectorAll('.timeline-item .tl-date')).map(el => parseTimelineDuration(el.textContent || ''));
+      // Exclude internship roles from experience count
+      const countedItems = Array.from(document.querySelectorAll('.timeline-item')).filter(
+        item => item.dataset.countExperience !== 'false'
+      );
+      const durations = countedItems.map(item => {
+        const dateEl = item.querySelector('.tl-date');
+        return dateEl ? parseTimelineDuration(dateEl.textContent || '') : 0;
+      });
       const totalMonths = durations.reduce((sum, months) => sum + months, 0);
       if (totalMonths < 12) {
         experienceStat.textContent = `${totalMonths} Months`;
@@ -2815,9 +2928,9 @@
     // ── TYPEWRITER EFFECT ──
     (function () {
       const phrases = [
-        'Backend Engineer and Applied AI',
-        'FastAPI · Flask · Celery · REST APIs',
-        'AI Systems · MCP · Multi-Agent',
+        'Backend Engineer · Applied AI',
+        'Python · Rust · FastAPI · Flask',
+        'Multi-Agent Systems · MCP · LangGraph',
         'AWS · Docker · CI/CD · Observability'
       ];
       const el = document.getElementById('typewriter-text');
