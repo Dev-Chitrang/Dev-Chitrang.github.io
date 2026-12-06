@@ -58,7 +58,7 @@
   }
   </script>
 
-  <!-- Google Analytics — replace G-XXXXXXXXXX with your Measurement ID -->
+  <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-HNPBMBNTWZ"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -70,41 +70,42 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap"
     rel="stylesheet" />
+
   <style>
     :root {
-      --bg: #0d1117;
-      --bg2: #161b22;
-      --bg3: #21262d;
-      --border: #30363d;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --accent: #f0a500;
-      --accent2: #d4850a;
-      --agl: rgba(240, 165, 0, 0.08);
-      --agl2: rgba(240, 165, 0, 0.16);
-      --card: #161b22;
-      --shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
-      --r: 12px;
-      --rs: 8px;
-      --tr: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      --bg: #141414;
+      --bg2: #181818;
+      --bg3: #2f2f2f;
+      --border: #333333;
+      --text: #e5e5e5;
+      --muted: #b3b3b3;
+      --accent: #E50914;
+      --accent2: #B20710;
+      --agl: rgba(229, 9, 20, 0.08);
+      --agl2: rgba(229, 9, 20, 0.16);
+      --card: #181818;
+      --shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+      --r: 10px;
+      --rs: 6px;
+      --tr: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
       --nav-h: 64px;
     }
 
     [data-theme="light"] {
-      --bg: #f6f8fa;
+      --bg: #f5f5f1;
       --bg2: #ffffff;
-      --bg3: #eaeef2;
-      --border: #d0d7de;
-      --text: #1f2328;
-      --muted: #636c76;
-      --accent: #c67800;
-      --accent2: #a35f00;
-      --agl: rgba(198, 120, 0, 0.07);
-      --agl2: rgba(198, 120, 0, 0.14);
+      --bg3: #e8e8e3;
+      --border: #d6d6d0;
+      --text: #141414;
+      --muted: #6b6b6b;
+      --accent: #E50914;
+      --accent2: #B20710;
+      --agl: rgba(229, 9, 20, 0.07);
+      --agl2: rgba(229, 9, 20, 0.14);
       --card: #ffffff;
-      --shadow: 0 8px 32px rgba(0, 0, 0, 0.09);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
     }
 
     *,
@@ -124,9 +125,12 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      overflow-y: auto;
       overflow-x: hidden;
       transition: background var(--tr), color var(--tr);
+    }
+
+    body.intro-active {
+      overflow: hidden;
     }
 
     a {
@@ -140,7 +144,8 @@
     }
 
     ::-webkit-scrollbar {
-      width: 4px;
+      width: 5px;
+      height: 5px;
     }
 
     ::-webkit-scrollbar-track {
@@ -149,91 +154,260 @@
 
     ::-webkit-scrollbar-thumb {
       background: var(--accent);
-      border-radius: 2px;
+      border-radius: 3px;
     }
 
-    /* ── ACTIVE FEEDBACK ── */
-    .btn-primary:active,
-    .btn-secondary:active,
-    .download-btn:active,
-    .project-card:active,
-    .skill-group:active,
-    .domain-card:active,
-    .contact-item:active {
-      transform: scale(0.97) !important;
+    /* ── NETFLIX-STYLE "CP" INTRO ── */
+    #cp-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
     }
 
-    /* ── NAV ── */
+    #cp-loader.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .nf-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nf-logo {
+      position: relative;
+      z-index: 2;
+      width: clamp(200px, 36vw, 420px);
+      height: auto;
+      overflow: visible;
+      transform-origin: 50% 50%;
+      filter: drop-shadow(0 0 22px rgba(229, 9, 20, 0.35));
+      animation: nfZoom 1.5s cubic-bezier(0.7, 0, 0.95, 0.5) 1.45s forwards;
+    }
+
+    .nf-logo .rb {
+      transform-box: fill-box;
+      transform: scale(0);
+      animation-duration: 0.38s;
+      animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+      animation-fill-mode: forwards;
+    }
+
+    .nf-logo .rv { transform-origin: 50% 0%; animation-name: nfGrowV; }
+    .nf-logo .rh { transform-origin: 0% 50%; animation-name: nfGrowH; }
+    .nf-logo .fold { opacity: 0; animation: nfFade 0.3s ease forwards; }
+
+    .rb.d1 { animation-delay: 0.20s; }
+    .rb.d2 { animation-delay: 0.38s; }
+    .rb.d3 { animation-delay: 0.56s; }
+    .rb.d4 { animation-delay: 0.74s; }
+    .rb.d5 { animation-delay: 0.92s; }
+    .rb.d6 { animation-delay: 1.04s; }
+    .fold.f1 { animation-delay: 0.60s; }
+    .fold.f2 { animation-delay: 0.95s; }
+    .fold.f3 { animation-delay: 1.10s; }
+
+    .nf-rays {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .nf-ray {
+      position: absolute;
+      top: -10%;
+      bottom: -10%;
+      opacity: 0;
+      transform: scaleY(0.2);
+      animation: nfRay 1.35s ease-out forwards;
+    }
+
+    .nf-skip-btn {
+      position: absolute;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 10;
+      background: rgba(20, 20, 20, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nf-skip-btn:hover {
+      background: #E50914;
+      border-color: #E50914;
+    }
+
+    @keyframes nfGrowV { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    @keyframes nfGrowH { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes nfFade { to { opacity: 1; } }
+
+    @keyframes nfZoom {
+      0%   { transform: scale(1); opacity: 1; }
+      70%  { opacity: 1; }
+      100% { transform: scale(22); opacity: 0; }
+    }
+
+    @keyframes nfRay {
+      0%   { opacity: 0; transform: scaleY(0.2); }
+      30%  { opacity: 0.95; transform: scaleY(1); }
+      100% { opacity: 0; transform: scaleY(1.15); }
+    }
+
+
+    /* ── NAVBAR ── */
     nav {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      z-index: 200;
+      z-index: 400;
       height: var(--nav-h);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 2.5rem;
-      background: rgba(13, 17, 23, 0.92);
-      backdrop-filter: blur(16px);
+      padding: 0 3.5%;
+      background: rgba(20, 20, 20, 0.88);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      transition: background var(--tr);
+      transition: background 0.25s ease, border-color 0.25s ease;
     }
 
     [data-theme="light"] nav {
-      background: rgba(246, 248, 250, 0.92);
+      background: rgba(245, 245, 241, 0.92);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
     }
 
     .nav-logo {
       font-family: 'Syne', sans-serif;
       font-weight: 800;
-      font-size: 1.1rem;
+      font-size: 1.4rem;
+      letter-spacing: -0.04em;
       color: var(--accent);
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .nav-links {
       display: flex;
-      gap: 0.25rem;
+      gap: 0.15rem;
       list-style: none;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.05em;
     }
 
     .nav-links a {
       color: var(--muted);
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.05em;
-      padding: 0.3rem 0.75rem;
-      border-radius: 20px;
-      transition: all 0.15s ease;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      transition: color 0.15s ease, background 0.15s ease;
       display: block;
+      white-space: nowrap;
     }
 
     .nav-links a:hover {
-      color: var(--accent);
+      color: var(--text);
       background: var(--agl);
     }
 
     .nav-links a.active {
       color: var(--accent);
       background: var(--agl2);
+      font-weight: 600;
     }
 
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 0.7rem;
+    }
+
+    .nav-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.28rem 0.55rem;
+      gap: 0.4rem;
+      transition: border-color var(--tr);
+    }
+
+    .nav-search-wrap:focus-within {
+      border-color: var(--accent);
+    }
+
+    .nav-search-wrap svg {
+      width: 14px;
+      height: 14px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .nav-search-wrap input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      width: 155px;
+    }
+
+    .nav-search-wrap input::placeholder {
+      color: var(--muted);
+    }
+
+    .search-clear-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.75rem;
+      padding: 0 2px;
+      display: none;
+    }
+
+    .search-clear-btn.visible {
+      display: inline-block;
+    }
+
+    .search-clear-btn:hover {
+      color: var(--accent);
     }
 
     .theme-btn {
       position: relative;
-      width: 52px;
-      height: 28px;
-      border-radius: 14px;
+      width: 50px;
+      height: 26px;
+      border-radius: 13px;
       background: var(--bg3);
       border: 1px solid var(--border);
       cursor: pointer;
@@ -248,7 +422,7 @@
 
     .theme-btn .switch-knob {
       position: absolute;
-      top: 3px;
+      top: 2px;
       left: 3px;
       width: 20px;
       height: 20px;
@@ -259,352 +433,216 @@
       justify-content: center;
       font-size: 0.65rem;
       transition: transform var(--tr), background var(--tr);
-      line-height: 1;
     }
 
     [data-theme="light"] .theme-btn .switch-knob {
-      transform: translateX(24px);
+      transform: translateX(22px);
       background: var(--accent);
     }
 
-    /* ── SECTIONS ── */
-    .section {
-      width: 100%;
-      padding: calc(var(--nav-h) + 3rem) 1.25rem 4rem;
+    /* ── SEARCH STATUS BAR ── */
+    .search-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 0 3.5% 1rem;
+      padding: 0.7rem 1rem;
+      background: var(--agl);
+      border: 1px solid rgba(229, 9, 20, 0.3);
+      border-radius: var(--rs);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text);
     }
 
-    .section:nth-child(odd) {
-      background: var(--bg);
+    .search-banner.active {
+      display: flex;
     }
 
-    .section:nth-child(even) {
-      background: var(--bg2);
+    .search-banner span strong {
+      color: var(--accent);
     }
 
-    #hero {
-      background: var(--bg);
-      min-height: 100vh;
+    .search-banner button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 0.3rem 0.7rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ── HERO BILLBOARD ── */
+    .billboard {
+      position: relative;
+      min-height: 82vh;
       display: flex;
       align-items: center;
-      padding-bottom: 3rem;
-    }
-
-    .section-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .section-label {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.6rem;
-    }
-
-    .section-title {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(1.8rem, 4vw, 2.5rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 2rem;
-    }
-
-    .section-title span {
-      color: var(--accent);
-    }
-
-    /* ── SCROLL REVEAL ── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.5s ease, transform 0.5s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Stagger delays for grid children */
-    .reveal-stagger>* {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.45s ease, transform 0.45s ease;
-    }
-
-    .reveal-stagger.visible>*:nth-child(1) {
-      opacity: 1;
-      transform: none;
-      transition-delay: 0s;
-    }
-
-    .reveal-stagger.visible>*:nth-child(2) {
-      opacity: 1;
-      transform: none;
-      transition-delay: 0.07s;
-    }
-
-    .reveal-stagger.visible>*:nth-child(3) {
-      opacity: 1;
-      transform: none;
-      transition-delay: 0.14s;
-    }
-
-    .reveal-stagger.visible>*:nth-child(4) {
-      opacity: 1;
-      transform: none;
-      transition-delay: 0.21s;
-    }
-
-    .reveal-stagger.visible>*:nth-child(5) {
-      opacity: 1;
-      transform: none;
-      transition-delay: 0.28s;
-    }
-
-    .reveal-stagger.visible>*:nth-child(6) {
-      opacity: 1;
-      transform: none;
-      transition-delay: 0.35s;
-    }
-
-    .reveal-stagger.visible>*:nth-child(7) {
-      opacity: 1;
-      transform: none;
-      transition-delay: 0.42s;
-    }
-
-    /* ── HERO ── */
-    #hero {
-      position: relative;
+      padding: calc(var(--nav-h) + 2.5rem) 3.5% 4rem;
       overflow: hidden;
+      background: var(--bg);
     }
 
-    #hero::before {
-      content: '';
+    .billboard-bg {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      z-index: 0;
-      background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
-      background-size: 60px 60px;
-      opacity: 0.10;
-      mask-image: radial-gradient(ellipse 80% 80% at 85% 50%, black 0%, transparent 60%);
+      background-image:
+        radial-gradient(ellipse 65% 70% at 78% 42%, rgba(229, 9, 20, 0.14) 0%, transparent 65%),
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 100% 100%, 56px 56px, 56px 56px;
+      opacity: 0.45;
     }
 
-    .hero-content {
+    .billboard::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 130px;
+      background: linear-gradient(to top, var(--bg) 10%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .billboard-inner {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       width: 100%;
-    }
-
-    .hero-grid {
+      max-width: 1380px;
+      margin: 0 auto;
       display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 4rem;
+      grid-template-columns: 1.25fr auto;
+      gap: 3rem;
       align-items: center;
     }
 
     .hero-eyebrow {
       font-family: 'DM Mono', monospace;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--accent);
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      margin-bottom: 1.2rem;
-      opacity: 0;
-      animation: fadeUp 0.7s 0.2s forwards;
+      margin-bottom: 0.85rem;
     }
 
-    .hero-name {
+    .billboard-title {
       font-family: 'Syne', sans-serif;
-      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-size: clamp(2.8rem, 6.4vw, 5.2rem);
       font-weight: 800;
-      line-height: 1.0;
+      line-height: 0.98;
       letter-spacing: -0.03em;
       margin-bottom: 1rem;
-      opacity: 0;
-      animation: fadeUp 0.7s 0.35s forwards;
     }
 
-    .hero-name span {
+    .billboard-title span {
       color: var(--accent);
     }
 
-    .hero-tagline {
-      font-size: 1.15rem;
-      color: var(--muted);
-      font-weight: 300;
-      margin-bottom: 1.1rem;
-      max-width: 480px;
-      opacity: 0;
-      animation: fadeUp 0.7s 0.5s forwards;
-      line-height: 1.75;
+    .billboard-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.74rem;
+      margin-bottom: 1rem;
     }
 
-    .hero-tagline strong {
+    .match-score {
+      color: #46d369;
+      font-weight: 600;
+    }
+
+    .meta-pill {
+      border: 1px solid var(--border);
+      background: var(--bg2);
+      padding: 0.12rem 0.5rem;
+      border-radius: 4px;
       color: var(--text);
-      font-weight: 500;
-    }
-
-    /* Proof line */
-    .hero-proof {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--muted);
-      letter-spacing: 0.05em;
-      margin-bottom: 2.2rem;
-      max-width: 480px;
-      opacity: 0;
-      animation: fadeUp 0.7s 0.58s forwards;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem 0;
-      align-items: center;
-    }
-
-    .proof-sep {
-      color: var(--border);
-      margin: 0 0.4rem;
-    }
-
-    /* Highlight metrics in proof line */
-    .hero-proof .proof-metric {
-      color: var(--accent);
-      font-weight: 500;
-    }
-
-    .hero-cta {
-      display: flex;
-      gap: 0.85rem;
-      flex-wrap: wrap;
-      opacity: 0;
-      animation: fadeUp 0.7s 0.65s forwards;
-      margin-bottom: 1.5rem;
-      align-items: center;
-    }
-
-    /* Scroll hint */
-    .scroll-hint {
-      font-family: 'DM Mono', monospace;
       font-size: 0.68rem;
+    }
+
+    .billboard-tagline {
+      font-size: 1.15rem;
+      color: var(--text);
+      font-weight: 400;
+      min-height: 1.9em;
+      margin-bottom: 0.7rem;
+    }
+
+    .billboard-desc {
+      font-size: 0.96rem;
       color: var(--muted);
-      letter-spacing: 0.1em;
-      opacity: 0;
-      animation: fadeIn 1s 1.2s forwards;
-      display: inline-flex;
+      max-width: 620px;
+      line-height: 1.7;
+      margin-bottom: 1.75rem;
+    }
+
+    .billboard-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
       align-items: center;
-      gap: 0.4rem;
     }
 
-    .scroll-hint .arrow {
-      animation: bounce 1.6s 1.5s ease-in-out infinite;
-      display: inline-block;
-    }
-
-    @keyframes bounce {
-
-      0%,
-      100% {
-        transform: translateY(0);
-      }
-
-      50% {
-        transform: translateY(4px);
-      }
-    }
-
-    /* ── BUTTONS ── */
-    .btn-primary {
+    .btn-nf-play {
       background: var(--accent);
-      color: #000;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 0.75rem 1.75rem;
-      border-radius: var(--rs);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      padding: 0.75rem 1.65rem;
+      border-radius: 6px;
       border: none;
       cursor: pointer;
-      transition: all 0.18s ease;
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.55rem;
+      transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .btn-primary:hover {
+    .btn-nf-play:hover {
       background: var(--accent2);
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(240, 165, 0, 0.3);
+      box-shadow: 0 8px 24px rgba(229, 9, 20, 0.35);
     }
 
-    .btn-primary svg {
-      width: 15px;
-      height: 15px;
-    }
-
-    /* Resume CTA — more prominent */
-    .btn-resume {
-      background: transparent;
-      color: var(--accent);
-      font-family: 'DM Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 0.75rem 1.75rem;
-      border-radius: var(--rs);
-      border: 1.5px solid var(--accent);
-      cursor: pointer;
-      transition: all 0.18s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      box-shadow: 0 0 0 0 rgba(240, 165, 0, 0);
-    }
-
-    .btn-resume:hover {
-      background: var(--agl2);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(240, 165, 0, 0.2);
-    }
-
-    .btn-resume svg {
-      width: 15px;
-      height: 15px;
-    }
-
-    .btn-secondary {
-      background: transparent;
+    .btn-nf-info {
+      background: rgba(109, 109, 110, 0.7);
       color: var(--text);
-      font-family: 'DM Mono', monospace;
-      font-size: 0.78rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 0.75rem 1.75rem;
-      border-radius: var(--rs);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 600;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
       border: 1px solid var(--border);
       cursor: pointer;
-      transition: all 0.18s ease;
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      transition: all 0.16s ease;
     }
 
-    .btn-secondary:hover {
+    .btn-nf-info:hover {
       border-color: var(--accent);
+      background: var(--agl2);
       color: var(--accent);
       transform: translateY(-2px);
     }
 
-    .hero-photo-col {
-      text-align: center;
-      opacity: 0;
-      animation: fadeIn 0.9s 0.5s forwards;
+    .btn-nf-play svg,
+    .btn-nf-info svg {
+      width: 17px;
+      height: 17px;
     }
 
-    /* ── COIN ── */
+    /* Coin Avatar */
     .coin-outer {
       position: relative;
       display: inline-flex;
@@ -637,7 +675,6 @@
       perspective: 900px;
       cursor: pointer;
       display: inline-block;
-      vertical-align: middle;
     }
 
     .coin {
@@ -679,474 +716,364 @@
       border-radius: 50%;
     }
 
-    .coin-hint {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.62rem;
-      color: var(--muted);
-      text-align: center;
-      margin-top: 0.55rem;
-      letter-spacing: 0.08em;
-      opacity: 0.75;
-    }
-
-    /* ── ABOUT ── */
-    .about-grid {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 4rem;
-      align-items: start;
-    }
-
-    .about-photo-col {
-      text-align: center;
-    }
-
-    .about-tag {
+    .typewriter-cursor {
       display: inline-block;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.68rem;
-      padding: 0.25rem 0.65rem;
-      background: var(--agl);
-      color: var(--accent);
-      border: 1px solid rgba(240, 165, 0, 0.2);
-      border-radius: 4px;
-      margin-top: 0.8rem;
-      letter-spacing: 0.06em;
+      width: 2px;
+      height: 1.1em;
+      background: var(--accent);
+      margin-left: 2px;
+      vertical-align: text-bottom;
+      animation: cursorBlink 0.85s step-end infinite;
     }
 
-    .about-text p {
-      font-size: 1.0rem;
-      color: var(--muted);
-      line-height: 1.8;
-      margin-bottom: 1.1rem;
-      font-weight: 300;
+    @keyframes cursorBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
     }
 
-    .about-text p strong {
-      color: var(--text);
-      font-weight: 500;
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
-    .about-stats {
+    /* ── STREAMING CATALOG ROWS WITH SLIDER ANIMATION ── */
+    .catalog {
+      position: relative;
+      z-index: 3;
+      max-width: 1440px;
+      margin: -1.5rem auto 0;
+      padding: 0 0 4rem;
+    }
+
+    .nf-row {
+      padding: 1.5rem 3.5%;
+      scroll-margin-top: calc(var(--nav-h) + 14px);
+    }
+
+    .row-header {
       display: flex;
-      gap: 2.5rem;
-      margin-top: 2rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .row-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
       flex-wrap: wrap;
     }
 
-    .stat-num {
+    .row-title {
       font-family: 'Syne', sans-serif;
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--accent);
-      line-height: 1;
+      font-size: clamp(1.25rem, 2.3vw, 1.65rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
     }
 
-    .stat-label {
+    .row-title span {
+      color: var(--accent);
+    }
+
+    .row-sub {
       font-family: 'DM Mono', monospace;
-      font-size: 0.65rem;
+      font-size: 0.7rem;
       color: var(--muted);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-top: 0.2rem;
+      letter-spacing: 0.05em;
     }
 
-    .focus-areas {
-      margin-top: 1.8rem;
-      padding: 1.1rem 1.4rem;
-      background: var(--agl);
-      border: 1px solid rgba(240, 165, 0, 0.18);
-      border-radius: var(--r);
-    }
-
-    .focus-title {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.7rem;
-    }
-
-    .focus-list {
+    .row-controls {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       gap: 0.45rem;
     }
 
-    .focus-chip {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.68rem;
-      padding: 0.28rem 0.65rem;
-      background: var(--bg3);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      color: var(--text);
-    }
-
-    /* ── SKILLS ── */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .skill-group {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--r);
-      padding: 1.5rem;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .skill-group:hover {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 1px var(--accent), var(--shadow);
-    }
-
-    .skill-group-label {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1rem;
+    .slide-dots {
       display: flex;
-      align-items: center;
-      gap: 0.5rem;
+      gap: 5px;
+      margin-right: 0.35rem;
     }
 
-    .skill-group-label::before {
-      content: '';
-      width: 6px;
-      height: 6px;
-      background: var(--accent);
-      border-radius: 50%;
-    }
-
-    .skill-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .pill {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      padding: 0.3rem 0.7rem;
-      background: var(--bg3);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      color: var(--text);
-      transition: all 0.15s ease;
-      cursor: default;
-    }
-
-    .pill:hover {
-      background: var(--agl2);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* Emphasize key terms */
-    .pill.key-term {
-      border-color: rgba(240, 165, 0, 0.3);
-      color: var(--accent);
-      background: var(--agl);
-    }
-
-    /* ── TIMELINE ── */
-    .timeline {
-      position: relative;
-      padding-left: 2rem;
-    }
-
-    .timeline::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 2px;
-      background: linear-gradient(to bottom, var(--accent), var(--border) 60%, var(--accent));
-      border-radius: 1px;
-    }
-
-    .timeline-item {
-      position: relative;
-      padding-bottom: 3rem;
-    }
-
-    .timeline-item:last-child {
-      padding-bottom: 0;
-    }
-
-    .tl-dot {
-      position: absolute;
-      left: -2.56rem;
-      top: 10px;
-      width: 18px;
-      height: 18px;
-      background: var(--bg2);
-      border: 2px solid var(--border);
-      border-radius: 50%;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      transition: border-color var(--tr), background var(--tr), box-shadow var(--tr);
-    }
-
-    .tl-dot::after {
-      content: '';
-      width: 6px;
-      height: 6px;
-      background: var(--muted);
-      border-radius: 50%;
-      transition: background var(--tr);
-    }
-
-    .timeline-item.open .tl-dot {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 4px var(--agl);
-    }
-
-    .timeline-item.open .tl-dot::after {
-      background: var(--accent);
-    }
-
-    .tl-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem;
+    .slide-dot {
+      width: 14px;
+      height: 4px;
+      border-radius: 999px;
+      border: none;
+      background: var(--border);
       cursor: pointer;
-      padding: 0.2rem 0;
-      user-select: none;
+      transition: all 0.25s ease;
     }
 
-    .tl-header:hover .tl-role {
-      color: var(--accent);
+    .slide-dot.active {
+      width: 24px;
+      background: var(--accent);
     }
 
-    .tl-title-row {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-    }
-
-    .tl-role {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      transition: color var(--tr);
-    }
-
-    .tl-caret {
+    .row-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--bg3);
-      flex-shrink: 0;
+      font-size: 1.05rem;
       transition: all 0.18s ease;
     }
 
-    .tl-caret svg {
-      width: 10px;
-      height: 10px;
-      color: var(--muted);
-      transition: transform 0.35s ease, color var(--tr);
-    }
-
-    .tl-header:hover .tl-caret {
+    .row-arrow:hover {
       border-color: var(--accent);
-      background: var(--agl);
-    }
-
-    .tl-header:hover .tl-caret svg {
-      color: var(--accent);
-    }
-
-    .timeline-item.open .tl-caret {
-      border-color: var(--accent);
-      background: var(--agl2);
-    }
-
-    .timeline-item.open .tl-caret svg {
-      transform: rotate(180deg);
-      color: var(--accent);
-    }
-
-    .tl-company {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--accent);
-      letter-spacing: 0.04em;
-      margin-top: 0.25rem;
-    }
-
-    .tl-date {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--muted);
-      white-space: nowrap;
-      padding-top: 0.3rem;
-    }
-
-    .current-badge {
-      font-size: 0.62rem;
-      font-family: 'DM Mono', monospace;
       color: var(--accent);
       background: var(--agl);
-      border: 1px solid rgba(240, 165, 0, 0.2);
-      padding: 0.1rem 0.45rem;
-      border-radius: 4px;
-      margin-left: 0.5rem;
-      vertical-align: middle;
+      transform: scale(1.06);
     }
 
-    .ci-badge {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.62rem;
-      color: #3fb950;
-      letter-spacing: 0.06em;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      margin-left: 0.5rem;
-      vertical-align: middle;
-      text-decoration: none;
-      line-height: 1;
-    }
-
-    .ci-badge:hover {
-      text-decoration: underline;
-    }
-
-    .ci-badge-dot {
-      width: 7px;
-      height: 7px;
-      background: #3fb950;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .tl-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1rem;
+    /* Viewport + Animated Sliding Track */
+    .slider-viewport {
+      position: relative;
       overflow: hidden;
-      max-height: 0;
-      opacity: 0;
-      margin-top: 0;
-      transition: max-height 0.55s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease, margin-top 0.3s ease;
+      padding: 0.4rem 0 1rem;
     }
 
-    .tl-cards.open {
-      opacity: 1;
-      margin-top: 1.2rem;
+    .slider-track {
+      display: flex;
+      gap: 1.15rem;
+      will-change: transform;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .domain-card {
-      background: var(--bg);
+    .slider-track > * {
+      flex: 0 0 calc((100% - 2.3rem) / 3);
+      min-width: 310px;
+    }
+
+    .slider-track.skills-slider > * {
+      flex: 0 0 calc((100% - 3.45rem) / 4);
+      min-width: 265px;
+    }
+
+    @media (max-width: 1100px) {
+      .slider-track > * {
+        flex: 0 0 calc((100% - 1.15rem) / 2);
+      }
+      .slider-track.skills-slider > * {
+        flex: 0 0 calc((100% - 2.3rem) / 3);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .slider-track > *,
+      .slider-track.skills-slider > * {
+        flex: 0 0 86%;
+        min-width: 270px;
+      }
+    }
+
+    /* ── MEDIA CARDS ── */
+    .media-card {
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--r);
-      padding: 1.25rem;
-      transition: border-color 0.18s ease, transform 0.18s ease;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s ease, box-shadow 0.25s ease;
     }
 
-    [data-theme="light"] .domain-card {
-      background: var(--bg3);
-    }
-
-    .domain-card:hover {
+    .media-card:hover {
+      transform: translateY(-6px);
       border-color: var(--accent);
-      transform: translateY(-2px);
+      box-shadow: var(--shadow), 0 0 0 1px var(--accent);
     }
 
-    .domain-card-tag {
+    .media-card.search-match {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent), var(--shadow);
+    }
+
+    .media-card.search-dimmed {
+      opacity: 0.28;
+      filter: grayscale(0.45);
+    }
+
+    .card-poster {
+      position: relative;
+      height: 132px;
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        radial-gradient(circle at 88% 20%, rgba(229, 9, 20, 0.22), transparent 55%),
+        linear-gradient(135deg, #2b2b2b 0%, #141414 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    [data-theme="light"] .card-poster {
+      background:
+        radial-gradient(circle at 88% 20%, rgba(229, 9, 20, 0.16), transparent 55%),
+        linear-gradient(135deg, #ffffff 0%, #ececec 100%);
+    }
+
+    .poster-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .poster-ep {
       font-family: 'DM Mono', monospace;
       font-size: 0.65rem;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 0.5rem;
+      background: rgba(20, 20, 20, 0.7);
+      border: 1px solid rgba(229, 9, 20, 0.28);
+      padding: 0.18rem 0.5rem;
+      border-radius: 4px;
     }
 
-    .domain-card-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 700;
-      margin-bottom: 0.6rem;
-      line-height: 1.3;
+    [data-theme="light"] .poster-ep {
+      background: rgba(255, 255, 255, 0.88);
     }
 
-    .domain-card-desc {
-      font-size: 0.83rem;
+    .poster-status {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      color: #46d369;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+    }
+
+    .poster-status .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #46d369;
+    }
+
+    .poster-status.done {
       color: var(--muted);
-      line-height: 1.65;
-      font-weight: 300;
     }
 
-    .domain-card-stack {
+    .poster-status.done .dot {
+      background: var(--accent);
+    }
+
+    .poster-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .poster-role {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    .play-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(229, 9, 20, 0.4);
+      transition: transform 0.18s ease;
+    }
+
+    .media-card:hover .play-circle {
+      transform: scale(1.1);
+    }
+
+    .play-circle svg {
+      width: 15px;
+      height: 15px;
+      margin-left: 2px;
+    }
+
+    .cw-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3.5px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .cw-progress-fill {
+      height: 100%;
+      background: var(--accent);
+      box-shadow: 0 0 8px rgba(229, 9, 20, 0.7);
+    }
+
+    .card-body {
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.65rem;
+    }
+
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    .card-sub {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--accent);
+    }
+
+    .card-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.6;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-highlight {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text);
+      background: var(--agl);
+      border: 1px solid rgba(229, 9, 20, 0.2);
+      padding: 0.4rem 0.6rem;
+      border-radius: 5px;
+    }
+
+    .card-highlight span {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .card-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 0.35rem;
       margin-top: auto;
-      padding-top: 0.9rem;
-    }
-
-    .contrib-label {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.63rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin: 0.75rem 0 0.45rem;
-    }
-
-    .contrib-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .contrib-list li {
-      font-size: 0.82rem;
-      color: var(--muted);
-      line-height: 1.6;
-      padding: 0.22rem 0 0.22rem 1rem;
-      position: relative;
-    }
-
-    .contrib-list li::before {
-      content: '›';
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-      font-size: 0.9rem;
-      line-height: 1.4;
-    }
-
-    /* Highlight metrics in contrib list */
-    .contrib-list li .metric {
-      color: var(--accent);
-      font-weight: 500;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.78rem;
-    }
-
-    .contrib-list li .kw {
-      color: var(--text);
-      font-weight: 500;
+      padding-top: 0.35rem;
     }
 
     .stack-chip {
@@ -1154,283 +1081,203 @@
       font-size: 0.63rem;
       padding: 0.2rem 0.5rem;
       background: var(--agl);
-      border: 1px solid rgba(240, 165, 0, 0.2);
+      border: 1px solid rgba(229, 9, 20, 0.22);
       border-radius: 4px;
       color: var(--accent);
     }
 
-    /* ── PROJECTS ── */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
+    .card-footer-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
     }
 
-    .project-card {
+    .card-footer-actions .inspect-link {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* ── SKILL SHELF CARDS ── */
+    .skill-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--r);
       padding: 1.25rem;
       display: flex;
       flex-direction: column;
-      position: relative;
-      overflow: hidden;
-      transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
-      cursor: pointer;
+      gap: 0.85rem;
+      transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.2s ease;
     }
 
-    .project-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent), transparent);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.18s ease;
-    }
-
-    .project-card:hover {
+    .skill-card:hover {
       border-color: var(--accent);
-      transform: translateY(-4px);
-      box-shadow: var(--shadow);
+      transform: translateY(-3px);
     }
 
-    .project-card:hover::before {
-      transform: scaleX(1);
+    .skill-card.search-match {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent), var(--shadow);
     }
 
-    .project-icon {
-      width: 40px;
-      height: 40px;
-      background: var(--agl);
-      border: 1px solid rgba(240, 165, 0, 0.2);
-      border-radius: var(--rs);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-      margin-bottom: 0.75rem;
+    .skill-card.search-dimmed {
+      opacity: 0.28;
     }
 
-    .project-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin-bottom: 0.4rem;
-      letter-spacing: -0.01em;
-    }
-
-    .project-date {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.68rem;
-      color: var(--muted);
-      letter-spacing: 0.06em;
-      margin-bottom: 0.75rem;
-    }
-
-    .project-desc {
-      font-size: 0.87rem;
-      color: var(--muted);
-      line-height: 1.65;
-      font-weight: 300;
-      margin-bottom: 0.75rem;
-    }
-
-    .project-stack {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .project-github {
+    .skill-group-label {
       font-family: 'DM Mono', monospace;
       font-size: 0.7rem;
-      color: var(--muted);
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
       display: flex;
       align-items: center;
-      gap: 0.4rem;
-      padding: 0.5rem 0.75rem;
-      border: 1px solid var(--border);
-      border-radius: var(--rs);
-      transition: all 0.18s ease;
-      margin-top: auto;
-      overflow: hidden;
+      gap: 0.45rem;
     }
 
-    .project-github:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+    .skill-group-label::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
     }
 
-    .project-github svg {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
     }
 
-    .project-github span {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .proj-features {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 0.75rem;
-    }
-
-    .proj-features li {
-      font-size: 0.8rem;
-      color: var(--muted);
-      line-height: 1.6;
-      padding: 0.22rem 0 0.22rem 1rem;
-      position: relative;
-      font-weight: 300;
-    }
-
-    .proj-features li::before {
-      content: '›';
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-      font-size: 0.9rem;
-      line-height: 1.35;
-    }
-
-    .proj-features li .kw {
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    .proj-features li .metric {
-      color: var(--accent);
-      font-weight: 500;
+    .pill {
       font-family: 'DM Mono', monospace;
-      font-size: 0.76rem;
+      font-size: 0.7rem;
+      padding: 0.28rem 0.65rem;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      color: var(--text);
+      transition: all 0.15s ease;
     }
 
-    /* ── RESEARCH ── */
-    .research-card {
+    .pill:hover,
+    .pill.key-term {
+      border-color: rgba(229, 9, 20, 0.35);
+      color: var(--accent);
+      background: var(--agl);
+    }
+
+    .pill.pill-hit {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* ── PROFILE / ABOUT & CONTACT STRIP ── */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .profile-box {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--r);
-      padding: 2rem 2.5rem;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 2rem;
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .profile-top {
+      display: flex;
+      gap: 1.35rem;
       align-items: center;
-      transition: border-color var(--tr);
     }
 
-    .research-card:hover {
-      border-color: var(--accent);
-    }
-
-    .research-badge {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: var(--agl);
-      border: 1px solid rgba(240, 165, 0, 0.2);
-      padding: 0.25rem 0.6rem;
-      border-radius: 4px;
-      display: inline-block;
-      margin-bottom: 0.75rem;
-    }
-
-    .research-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      line-height: 1.4;
-      margin-bottom: 0.5rem;
-    }
-
-    .research-meta {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
+    .profile-bio p {
+      font-size: 0.92rem;
       color: var(--muted);
-      letter-spacing: 0.04em;
+      line-height: 1.7;
+      margin-bottom: 0.65rem;
     }
 
-    .research-impact {
-      text-align: center;
-      white-space: nowrap;
+    .profile-bio strong {
+      color: var(--text);
+      font-weight: 600;
     }
 
-    .impact-num {
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-num {
       font-family: 'Syne', sans-serif;
-      font-size: 2.2rem;
+      font-size: 1.75rem;
       font-weight: 800;
       color: var(--accent);
-      line-height: 1;
+      line-height: 1.1;
     }
 
-    .impact-label {
+    .stat-label {
       font-family: 'DM Mono', monospace;
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       color: var(--muted);
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-top: 0.3rem;
     }
 
-    .research-link {
-      margin-top: 1rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
+    .focus-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .focus-chip {
       font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--accent);
-      transition: gap 0.18s ease;
-      margin-right: 1rem;
+      font-size: 0.66rem;
+      padding: 0.25rem 0.6rem;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      color: var(--text);
     }
 
-    .research-link:hover {
-      gap: 0.8rem;
-    }
-
-    /* ── CONTACT ── */
-    .contact-inner {
-      text-align: center;
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    .contact-sub {
-      font-size: 1rem;
-      color: var(--muted);
-      font-weight: 300;
-      margin-bottom: 3rem;
-      line-height: 1.7;
-    }
-
-    .contact-grid {
+    .contact-cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1rem;
-      margin-bottom: 2.5rem;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
     }
+
+    .contact-wide { grid-column: 1 / -1; }
 
     .contact-item {
-      background: var(--card);
+      background: var(--bg2);
       border: 1px solid var(--border);
-      border-radius: var(--r);
-      padding: 1.2rem 1.5rem;
+      border-radius: var(--rs);
+      padding: 0.95rem 1rem;
       display: flex;
       align-items: center;
-      gap: 0.9rem;
+      gap: 0.75rem;
       transition: border-color 0.18s ease, transform 0.18s ease;
-      text-align: left;
       min-width: 0;
+    }
+
+    [data-theme="light"] .contact-item {
+      background: var(--bg3);
     }
 
     .contact-item:hover {
@@ -1439,16 +1286,15 @@
     }
 
     .contact-icon {
-      width: 36px;
-      height: 36px;
-      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
       background: var(--agl);
-      border: 1px solid rgba(240, 165, 0, 0.2);
-      border-radius: var(--rs);
+      border: 1px solid rgba(229, 9, 20, 0.24);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1rem;
+      flex-shrink: 0;
     }
 
     .contact-text {
@@ -1458,56 +1304,179 @@
 
     .contact-type {
       font-family: 'DM Mono', monospace;
-      font-size: 0.65rem;
+      font-size: 0.62rem;
       color: var(--muted);
-      letter-spacing: 0.08em;
       text-transform: uppercase;
+      letter-spacing: 0.08em;
     }
 
     .contact-val {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--text);
-      margin-top: 0.1rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .resume-btns {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-bottom: 2rem;
-    }
-
-    .download-btn {
-      display: inline-flex;
+    /* ── DETAIL MODAL ── */
+    .nf-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      display: none;
       align-items: center;
-      gap: 0.6rem;
-      background: var(--accent);
-      color: #000;
-      font-weight: 600;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.9rem 2rem;
-      border-radius: var(--rs);
-      transition: all 0.18s ease;
-      border: none;
+      justify-content: center;
+      padding: 1.25rem;
+      overflow-y: auto;
+    }
+
+    .nf-modal-backdrop.open {
+      display: flex;
+    }
+
+    .nf-modal {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 780px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+      animation: modalPop 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-hero {
+      position: relative;
+      padding: 1.75rem 2rem 1.4rem;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(229, 9, 20, 0.22), transparent 60%),
+        linear-gradient(135deg, #2b2b2b 0%, #141414 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    [data-theme="light"] .modal-hero {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(229, 9, 20, 0.16), transparent 60%),
+        linear-gradient(135deg, #ffffff 0%, #ececec 100%);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.15rem;
+      right: 1.15rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(20, 20, 20, 0.75);
+      border: 1px solid var(--border);
+      color: #fff;
+      font-size: 1.1rem;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s ease;
     }
 
-    .download-btn:hover {
-      background: var(--accent2);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(240, 165, 0, 0.35);
+    .modal-close:hover {
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
-    .download-btn svg {
-      width: 16px;
-      height: 16px;
+    .modal-kicker {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+    }
+
+    .modal-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+      font-weight: 800;
+      line-height: 1.2;
+      padding-right: 2.2rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .modal-subtitle {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .modal-content {
+      padding: 1.6rem 2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .modal-summary {
+      font-size: 0.94rem;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .modal-sec-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .modal-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .modal-bullets li {
+      position: relative;
+      padding-left: 1.1rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .modal-bullets li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .modal-bullets li strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .modal-bullets li .metric {
+      color: var(--accent);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .modal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-top: 0.5rem;
     }
 
     /* ── FOOTER ── */
@@ -1526,441 +1495,140 @@
       color: var(--accent);
     }
 
-    /* ── ANIMATIONS ── */
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-
-      to {
-        opacity: 1;
-        transform: none;
-      }
-    }
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-      }
-
-      to {
-        opacity: 1;
-      }
-    }
-
-    @keyframes spin {
-      from {
-        transform: rotate(0deg);
-      }
-
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    /* ── DESIGN ENHANCEMENTS ── */
-
-    /* Skill group border glow on hover */
-    @keyframes borderGlow {
-
-      0%,
-      100% {
-        box-shadow: 0 0 0 1px var(--accent);
-      }
-
-      50% {
-        box-shadow: 0 0 12px 2px rgba(240, 165, 0, 0.4);
-      }
-    }
-
-    .skill-group:hover {
-      border-color: var(--accent);
-      animation: borderGlow 1.5s ease infinite;
-    }
-
-    /* Timeline dot pulse for current role */
-    @keyframes pulse {
-      0% {
-        box-shadow: 0 0 0 0 rgba(240, 165, 0, 0.6);
-      }
-
-      70% {
-        box-shadow: 0 0 0 8px rgba(240, 165, 0, 0);
-      }
-
-      100% {
-        box-shadow: 0 0 0 0 rgba(240, 165, 0, 0);
-      }
-    }
-
-    .timeline-item:first-child .tl-dot {
-      border-color: var(--accent);
-      animation: pulse 2s ease infinite;
-    }
-
-    .timeline-item:first-child .tl-dot::after {
-      background: var(--accent);
-    }
-
-    /* Typewriter cursor */
-    .typewriter-cursor {
-      display: inline-block;
-      width: 2px;
-      height: 1.1em;
-      background: var(--accent);
-      margin-left: 2px;
-      vertical-align: text-bottom;
-      animation: cursorBlink 0.85s step-end infinite;
-    }
-
-    @keyframes cursorBlink {
-
-      0%,
-      100% {
-        opacity: 1;
-      }
-
-      50% {
-        opacity: 0;
-      }
-    }
-
-    /* ── EDUCATION & CERTIFICATIONS ── */
-    #education {
-      background: var(--bg2);
-    }
-
-    .edu-cert-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-      align-items: start;
-    }
-
-    @media (max-width: 768px) {
-      .edu-cert-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .edu-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--r);
-      padding: 1.75rem;
-      transition: border-color var(--tr);
-    }
-
-    .edu-card:hover {
-      border-color: var(--accent);
-    }
-
-    .edu-card-label {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .edu-cgpa {
-      font-family: 'Syne', sans-serif;
-      font-size: 2.8rem;
-      font-weight: 800;
-      color: var(--accent);
-      line-height: 1;
-      margin-bottom: 0.3rem;
-    }
-
-    .edu-cgpa-label {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.65rem;
-      color: var(--muted);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
-    }
-
-    .edu-degree {
-      font-family: 'Syne', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 0.3rem;
-    }
-
-    .edu-uni {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.73rem;
-      color: var(--muted);
-      margin-bottom: 0.2rem;
-    }
-
-    .edu-period {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.68rem;
-      color: var(--muted);
-      opacity: 0.7;
-    }
-
-    .cert-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .cert-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--r);
-      padding: 1.25rem 1.5rem;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      transition: border-color var(--tr), transform var(--tr);
-    }
-
-    .cert-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    .cert-check {
-      width: 32px;
-      height: 32px;
-      flex-shrink: 0;
-      background: var(--agl);
-      border: 1px solid rgba(240, 165, 0, 0.3);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.9rem;
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .cert-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .cert-name {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.88rem;
-      font-weight: 500;
-      margin-bottom: 0.2rem;
-    }
-
-    .cert-issuer {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.65rem;
-      color: var(--accent);
-      letter-spacing: 0.06em;
-    }
-
-    /* ── HAMBURGER ── */
+    /* ── MOBILE NAV ── */
     .hamburger {
       display: none;
       flex-direction: column;
       justify-content: center;
       gap: 5px;
-      width: 36px;
-      height: 36px;
-      cursor: pointer;
+      width: 34px;
+      height: 34px;
       background: none;
       border: none;
-      padding: 4px;
-      border-radius: var(--rs);
-      transition: background 0.15s ease;
-    }
-
-    .hamburger:hover {
-      background: var(--agl);
+      cursor: pointer;
     }
 
     .hamburger span {
       display: block;
-      width: 22px;
+      width: 20px;
       height: 2px;
       background: var(--muted);
       border-radius: 2px;
-      transition: all 0.25s ease;
-      transform-origin: center;
     }
 
-    .hamburger.open span:nth-child(1) {
-      transform: translateY(7px) rotate(45deg);
-      background: var(--accent);
-    }
-
-    .hamburger.open span:nth-child(2) {
-      opacity: 0;
-      transform: scaleX(0);
-    }
-
-    .hamburger.open span:nth-child(3) {
-      transform: translateY(-7px) rotate(-45deg);
-      background: var(--accent);
-    }
-
-    /* ── MOBILE DRAWER ── */
     .mobile-drawer {
       display: none;
       position: fixed;
       top: var(--nav-h);
       left: 0;
       right: 0;
-      z-index: 199;
-      background: rgba(13, 17, 23, 0.97);
-      backdrop-filter: blur(20px);
+      z-index: 399;
+      background: rgba(20, 20, 20, 0.98);
       border-bottom: 1px solid var(--border);
-      padding: 1rem 1.5rem 1.5rem;
+      padding: 1rem 1.5rem;
       flex-direction: column;
-      gap: 0.25rem;
-      transform: translateY(-8px);
-      opacity: 0;
-      transition: transform 0.25s ease, opacity 0.25s ease;
-      pointer-events: none;
+      gap: 0.35rem;
     }
 
     [data-theme="light"] .mobile-drawer {
-      background: rgba(246, 248, 250, 0.97);
+      background: rgba(245, 245, 241, 0.98);
     }
 
     .mobile-drawer.open {
       display: flex;
-      transform: translateY(0);
-      opacity: 1;
-      pointer-events: all;
     }
 
     .mobile-drawer a {
       font-family: 'DM Mono', monospace;
       font-size: 0.82rem;
-      letter-spacing: 0.06em;
       color: var(--muted);
-      padding: 0.65rem 0.75rem;
-      border-radius: var(--rs);
-      transition: all 0.15s ease;
-      display: block;
+      padding: 0.55rem 0.5rem;
     }
 
-    .mobile-drawer a:hover,
-    .mobile-drawer a.active {
+    .mobile-drawer a.active,
+    .mobile-drawer a:hover {
       color: var(--accent);
-      background: var(--agl);
     }
 
-    /* ── MOBILE ── */
-    @media (max-width: 768px) {
-      nav {
-        padding: 0 1rem;
-      }
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .billboard-inner { grid-template-columns: 1fr; text-align: center; }
+      .billboard-meta, .billboard-actions { justify-content: center; }
+      .billboard-desc { margin-left: auto; margin-right: auto; }
+      .billboard-avatar { order: -1; }
+      .profile-grid { grid-template-columns: 1fr; }
+    }
 
-      .nav-links {
-        display: none;
-      }
-
-      .hamburger {
-        display: flex;
-      }
-
-      .hero-grid {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: 2rem;
-      }
-
-      .hero-tagline {
-        max-width: 100%;
-      }
-
-      .hero-proof {
-        justify-content: center;
-      }
-
-      .hero-cta {
-        justify-content: center;
-      }
-
-      .hero-photo-col {
-        order: -1;
-      }
-
-      .about-grid {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-
-      .about-stats {
-        gap: 1.5rem;
-        flex-wrap: wrap;
-      }
-
-      .research-card {
-        grid-template-columns: 1fr;
-      }
-
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .tl-cards {
-        grid-template-columns: 1fr;
-      }
-
-      .timeline {
-        padding-left: 1.5rem;
-      }
-
-      .tl-dot {
-        left: -2.05rem;
-      }
-
-      .resume-btns {
-        flex-direction: column;
-        align-items: center;
-      }
-
-      .section {
-        padding-left: 1rem;
-        padding-right: 1rem;
-      }
-
-      .btn-primary,
-      .btn-resume,
-      .btn-secondary {
-        min-height: 44px;
-      }
-
-      .contact-item {
-        min-height: 56px;
-      }
+    @media (max-width: 640px) {
+      .nav-search-wrap input { width: 105px; }
+      .profile-top { flex-direction: column; text-align: center; }
+      .contact-cards { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 
-<body>
+<body class="intro-active">
 
-  <!-- NAV -->
-  <nav>
-    <div class="nav-logo" onclick="smoothScrollTo('#hero')">CP_</div>
-    <ul class="nav-links">
-      <li><a href="#hero" data-section="hero">home</a></li>
-      <li><a href="#about" data-section="about">about</a></li>
-      <li><a href="#skills" data-section="skills">skills</a></li>
-      <li><a href="#experience" data-section="experience">experience</a></li>
-      <li><a href="#projects" data-section="projects">projects</a></li>
-      <li><a href="#research" data-section="research">research</a></li>
-      <li><a href="#education" data-section="education">education</a></li>
-      <li><a href="#contact" data-section="contact">contact</a></li>
-    </ul>
+  <!-- NETFLIX-STYLE "CP" INTRO -->
+  <div id="cp-loader" aria-label="Loading Chitrang Potdar Portfolio">
+    <div class="nf-stage">
+      <div class="nf-rays" id="nf-rays" aria-hidden="true"></div>
+      <svg class="nf-logo" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="gv" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#B1060F" />
+            <stop offset="0.5" stop-color="#E50914" />
+            <stop offset="1" stop-color="#B1060F" />
+          </linearGradient>
+          <linearGradient id="gh" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#B1060F" />
+            <stop offset="0.5" stop-color="#E50914" />
+            <stop offset="1" stop-color="#B1060F" />
+          </linearGradient>
+        </defs>
+        <!-- C -->
+        <rect class="rb rv d1" x="20" y="40" width="36" height="120" fill="url(#gv)" />
+        <rect class="rb rh d2" x="56" y="40" width="74" height="36" fill="url(#gh)" />
+        <rect class="rb rh d3" x="56" y="124" width="74" height="36" fill="url(#gh)" />
+        <!-- P -->
+        <rect class="rb rv d4" x="170" y="40" width="36" height="120" fill="url(#gv)" />
+        <rect class="rb rh d5" x="206" y="40" width="64" height="36" fill="url(#gh)" />
+        <rect class="rb rv d5" x="234" y="76" width="36" height="42" fill="url(#gv)" />
+        <rect class="rb rh d6" x="206" y="82" width="28" height="36" fill="url(#gh)" />
+        <!-- fold shadows (ribbon corners) -->
+        <polygon class="fold f1" points="20,40 56,40 56,76" fill="#831010" />
+        <polygon class="fold f2" points="20,160 56,160 56,124" fill="#831010" />
+        <polygon class="fold f3" points="170,40 206,40 206,76" fill="#831010" />
+      </svg>
+      <button class="nf-skip-btn" type="button" onclick="finishIntro()">Skip Intro ›</button>
+    </div>
+  </div>
+
+
+  <!-- TOP NAVBAR -->
+  <nav id="top-nav">
+    <div class="nav-left">
+      <div class="nav-logo" onclick="smoothScrollTo('#home')">CP_</div>
+      <ul class="nav-links" id="desktop-nav-links">
+        <li><a href="#home" data-section="home" class="active">Home</a></li>
+        <li><a href="#continue-watching" data-section="continue-watching">Continue Watching</a></li>
+        <li><a href="#explore" data-section="explore">Explore</a></li>
+        <li><a href="#tech-stack" data-section="tech-stack">Tech Stack</a></li>
+        <li><a href="#specials" data-section="specials">Research &amp; Edu</a></li>
+        <li><a href="#profile" data-section="profile">About &amp; Contact</a></li>
+      </ul>
+    </div>
     <div class="nav-right">
+      <div class="nav-search-wrap" title="Search experience, projects, or stack">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8" />
+          <path d="M21 21l-4.35-4.35" />
+        </svg>
+        <input type="text" id="catalog-filter" placeholder="Search Rust, FastAPI..."
+          oninput="handleSearchInput(this.value)" onkeydown="if(event.key==='Enter') jumpToFirstMatch()" />
+        <button type="button" class="search-clear-btn" id="search-clear-btn" onclick="clearSearch()" aria-label="Clear search">✕</button>
+      </div>
       <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Toggle navigation">
         <span></span><span></span><span></span>
       </button>
@@ -1972,72 +1640,75 @@
 
   <!-- MOBILE DRAWER -->
   <div class="mobile-drawer" id="mobile-drawer">
-    <a href="#hero" data-section="hero" onclick="closeMobileNav()">home</a>
-    <a href="#about" data-section="about" onclick="closeMobileNav()">about</a>
-    <a href="#skills" data-section="skills" onclick="closeMobileNav()">skills</a>
-    <a href="#experience" data-section="experience" onclick="closeMobileNav()">experience</a>
-    <a href="#projects" data-section="projects" onclick="closeMobileNav()">projects</a>
-    <a href="#research" data-section="research" onclick="closeMobileNav()">research</a>
-    <a href="#education" data-section="education" onclick="closeMobileNav()">education</a>
-    <a href="#contact" data-section="contact" onclick="closeMobileNav()">contact</a>
+    <a href="#home" data-section="home" onclick="closeMobileNav()">Home</a>
+    <a href="#continue-watching" data-section="continue-watching" onclick="closeMobileNav()">Continue Watching</a>
+    <a href="#explore" data-section="explore" onclick="closeMobileNav()">Explore</a>
+    <a href="#tech-stack" data-section="tech-stack" onclick="closeMobileNav()">Tech Stack</a>
+    <a href="#specials" data-section="specials" onclick="closeMobileNav()">Research &amp; Edu</a>
+    <a href="#profile" data-section="profile" onclick="closeMobileNav()">About &amp; Contact</a>
   </div>
 
-  <!-- HERO -->
-  <section class="section" id="hero">
-    <div class="section-inner hero-content">
-      <div class="hero-grid">
-        <div>
-          <p class="hero-eyebrow">// backend engineer · applied ai · pune, india</p>
-          <h1 class="hero-name">Chitrang<br /><span>Potdar</span></h1>
-          <p class="hero-tagline" id="hero-tagline"><span id="typewriter-text"></span><span
-              class="typewriter-cursor"></span></p>
-
-          <div class="hero-cta">
-            <a href="resume/Chitrang_Potdar_Resume.pdf" target="_blank" rel="noopener noreferrer" class="download-btn"
-              style="background:transparent;color:var(--accent);border:1.5px solid var(--accent);">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <path
-                  d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 17a5 5 0 100-10 5 5 0 000 10zM12 14a2 2 0 100-4 2 2 0 000 4z" />
-              </svg>
-              View Resume (PDF)
-            </a>
-            <a href="#projects" class="btn-primary">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-              </svg>
-              View My Work
-            </a>
-            <a href="#contact" class="btn-secondary">Get In Touch</a>
-          </div>
-          <span class="scroll-hint">Scroll <span class="arrow">↓</span> to explore</span>
+  <!-- HERO BILLBOARD -->
+  <header class="billboard" id="home">
+    <div class="billboard-bg"></div>
+    <div class="billboard-inner">
+      <div>
+        <p class="hero-eyebrow">// backend engineer · applied ai · pune, india</p>
+        <h1 class="billboard-title">Chitrang <span>Potdar</span></h1>
+        <div class="billboard-meta">
+          <span class="match-score">99% Match</span>
+          <span class="meta-pill">Python · Rust</span>
+          <span class="meta-pill">FastAPI · Flask · AWS</span>
+          <span class="meta-pill">5 Systems Built</span>
+          <span class="meta-pill">Open to Work</span>
         </div>
-        <div class="hero-photo-col">
-          <div class="coin-outer">
-            <div class="coin-ring">
-              <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="rg1" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#f0a500" stop-opacity="1" />
-                    <stop offset="35%" stop-color="#f0a500" stop-opacity="0.08" />
-                    <stop offset="65%" stop-color="#f0a500" stop-opacity="0.9" />
-                    <stop offset="100%" stop-color="#f0a500" stop-opacity="0.12" />
-                  </linearGradient>
-                </defs>
-                <circle cx="120" cy="120" r="115" fill="none" stroke="url(#rg1)" stroke-width="3" />
-              </svg>
-            </div>
-            <div class="coin-inner">
-              <div class="coin-wrap" onclick="flipCoin(this)">
-                <div class="coin" style="width:220px;height:220px;">
-                  <div class="coin-face" style="background:radial-gradient(circle at 30% 30%,#2a3a5c,#0d1117);">
-                    <img src="images/hero_image-removebg-preview.png"
-                      style="width:220px;height:220px;object-fit:cover;border-radius:50%;" />
-                  </div>
-                  <div class="coin-face coin-back"
-                    style="background:radial-gradient(circle at 30% 30%,#2a3a5c,#0d1117);">
-                    <img src="images/avatar-removebg-preview.png"
-                      style="width:220px;height:220px;object-fit:cover;border-radius:50%;" />
-                  </div>
+        <p class="billboard-tagline"><span id="typewriter-text"></span><span class="typewriter-cursor"></span></p>
+        <p class="billboard-desc">
+          Backend engineer who starts from the core problem and designs correctness, security, concurrency, and failure modes in from the first schema — building multi-tenant systems, high-throughput Rust services, and structured, cost-aware AI workflows.
+        </p>
+        <div class="billboard-actions">
+          <a href="resume/Chitrang_Potdar_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-nf-play">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            View Resume (PDF)
+          </a>
+          <button type="button" class="btn-nf-info" onclick="smoothScrollTo('#continue-watching')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+            Continue Watching
+          </button>
+        </div>
+      </div>
+
+      <div class="billboard-avatar">
+        <div class="coin-outer">
+          <div class="coin-ring">
+            <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="rg1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#E50914" stop-opacity="1" />
+                  <stop offset="35%" stop-color="#E50914" stop-opacity="0.08" />
+                  <stop offset="65%" stop-color="#E50914" stop-opacity="0.9" />
+                  <stop offset="100%" stop-color="#E50914" stop-opacity="0.12" />
+                </linearGradient>
+              </defs>
+              <circle cx="120" cy="120" r="115" fill="none" stroke="url(#rg1)" stroke-width="3" />
+            </svg>
+          </div>
+          <div class="coin-inner">
+            <div class="coin-wrap" onclick="flipCoin(this)" title="Click to flip">
+              <div class="coin" style="width:220px;height:220px;">
+                <div class="coin-face" style="background:radial-gradient(circle at 30% 30%,#5a0b10,#141414);">
+                  <img src="images/hero_image-removebg-preview.png" alt="Chitrang Potdar"
+                    style="width:220px;height:220px;object-fit:cover;border-radius:50%;" />
+                </div>
+                <div class="coin-face coin-back" style="background:radial-gradient(circle at 30% 30%,#5a0b10,#141414);">
+                  <img src="images/avatar-removebg-preview.png" alt="Chitrang Avatar"
+                    style="width:220px;height:220px;object-fit:cover;border-radius:50%;" />
                 </div>
               </div>
             </div>
@@ -2045,693 +1716,642 @@
         </div>
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- ABOUT -->
-  <section class="section" id="about">
-    <div class="section-inner">
-      <p class="section-label reveal">// 01 · about me</p>
-      <h2 class="section-title reveal">The person <span>behind the code</span></h2>
-      <div class="about-grid reveal">
-        <div class="about-photo-col">
-          <div class="coin-outer">
-            <div class="coin-ring" style="animation-direction:reverse;animation-duration:10s;">
-              <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="rg2" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#f0a500" stop-opacity="1" />
-                    <stop offset="35%" stop-color="#f0a500" stop-opacity="0.08" />
-                    <stop offset="65%" stop-color="#f0a500" stop-opacity="0.9" />
-                    <stop offset="100%" stop-color="#f0a500" stop-opacity="0.12" />
-                  </linearGradient>
-                </defs>
-                <circle cx="100" cy="100" r="95" fill="none" stroke="url(#rg2)" stroke-width="3" />
-              </svg>
-            </div>
-            <div class="coin-inner">
-              <div class="coin-wrap no-flip">
-                <div class="coin" style="width:180px;height:180px;">
-                  <div class="coin-face" style="background:linear-gradient(135deg,#1c2333,#0d1117);">
-                    <img src="images/about.jpeg" style="width:180px;height:180px;object-fit:cover;border-radius:50%;" />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <p class="coin-hint"></p>
-          <div class="about-tag">Open to work</div>
+  <!-- CATALOG -->
+  <main class="catalog">
+
+    <div class="search-banner" id="search-banner">
+      <span id="search-summary-text"></span>
+      <button type="button" onclick="clearSearch()">Reset Filter</button>
+    </div>
+
+    <!-- ROW 1: CONTINUE WATCHING (EXPERIENCE) -->
+    <section class="nf-row" id="continue-watching">
+      <div class="row-header">
+        <div class="row-title-wrap">
+          <h2 class="row-title">Continue <span>Watching</span></h2>
+          <span class="row-sub">// Experience · Slide through roles &amp; click any card for details</span>
         </div>
-        <div class="about-text">
-          <p>Backend engineer who starts from the <strong>core problem</strong> and picks the simplest architecture that
-            holds up, so systems stay maintainable long after release.</p>
-          <p>I design <strong>correctness, security, concurrency, and failure modes</strong> in from the first schema,
-            and own the full lifecycle from design to deployment. I build AI features as <strong>structured, cost-aware
-              workflows</strong> rather than one-shot prompts.</p>
-          <p>Outside of work, I build projects around multi-agent AI tooling and systems programming in Rust.</p>
-
-          <div class="about-stats">
-            <div>
-              <div class="stat-num" id="experience-stat">1+ Year</div>
-              <div class="stat-label">Experience</div>
-            </div>
-            <div>
-              <div class="stat-num" data-count-target="5" data-count-suffix="">5</div>
-              <div class="stat-label">Production Systems Built</div>
-            </div>
-          </div>
-          <div class="focus-areas">
-            <div class="focus-title">Focus Areas</div>
-            <div class="focus-list">
-              <span class="focus-chip">Backend Architecture &amp; Multi-Tenancy</span>
-              <span class="focus-chip">Security, RBAC &amp; Hybrid Encryption</span>
-              <span class="focus-chip">Structured, Cost-Aware AI Workflows</span>
-              <span class="focus-chip">Multi-Agent &amp; MCP Server Development</span>
-              <span class="focus-chip">CI/CD &amp; Deployment Workflows</span>
-              <span class="focus-chip">Observability &amp; Monitoring</span>
-            </div>
-          </div>
+        <div class="row-controls">
+          <div class="slide-dots" id="dots-cw-track"></div>
+          <button class="row-arrow" type="button" onclick="slideRow('cw-track', -1)" aria-label="Previous slide">‹</button>
+          <button class="row-arrow" type="button" onclick="slideRow('cw-track', 1)" aria-label="Next slide">›</button>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- SKILLS -->
-  <section class="section" id="skills">
-    <div class="section-inner">
-      <p class="section-label reveal">// 02 · skills</p>
-      <h2 class="section-title reveal">What I <span>work with</span></h2>
-      <div class="skills-grid reveal-stagger">
-        <div class="skill-group">
-          <div class="skill-group-label">Languages <span style="margin-left:auto;font-size:0.6rem;color:var(--muted)">4
-              skills</span></div>
-          <div class="skill-pills">
-            <span class="pill key-term">Python</span>
-            <span class="pill key-term">Rust</span>
-            <span class="pill">JavaScript</span>
-            <span class="pill">SQL</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <div class="skill-group-label">Backend / Systems <span
-              style="margin-left:auto;font-size:0.6rem;color:var(--muted)">11 skills</span></div>
-          <div class="skill-pills">
-            <span class="pill key-term">FastAPI</span>
-            <span class="pill key-term">Flask</span>
-            <span class="pill">REST APIs</span>
-            <span class="pill">Celery</span>
-            <span class="pill">RBAC</span>
-            <span class="pill">Multi-tenancy</span>
-            <span class="pill">Rate Limiting</span>
-            <span class="pill">Hybrid Encryption (AES/RSA)</span>
-            <span class="pill">RESP2 Protocol</span>
-            <span class="pill">Tokio</span>
-            <span class="pill">Node.js</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <div class="skill-group-label">Databases &amp; Caching <span
-              style="margin-left:auto;font-size:0.6rem;color:var(--muted)">5 skills</span></div>
-          <div class="skill-pills">
-            <span class="pill key-term">PostgreSQL</span>
-            <span class="pill key-term">Redis</span>
-            <span class="pill">Schema Design</span>
-            <span class="pill">Indexing</span>
-            <span class="pill">Query Optimisation</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <div class="skill-group-label">AI &amp; Agent Frameworks <span
-              style="margin-left:auto;font-size:0.6rem;color:var(--muted)">8 skills</span></div>
-          <div class="skill-pills">
-            <span class="pill key-term">LangChain</span>
-            <span class="pill key-term">LangGraph</span>
-            <span class="pill key-term">MCP</span>
-            <span class="pill">LlamaIndex</span>
-            <span class="pill">Claude API</span>
-            <span class="pill">Prompt Engineering</span>
-            <span class="pill">OpenCV</span>
-            <span class="pill">Pillow</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <div class="skill-group-label">Cloud &amp; DevOps <span
-              style="margin-left:auto;font-size:0.6rem;color:var(--muted)">5 skills</span></div>
-          <div class="skill-pills">
-            <span class="pill key-term">AWS (EC2, S3)</span>
-            <span class="pill key-term">Docker</span>
-            <span class="pill">GitHub Actions</span>
-            <span class="pill">CI/CD</span>
-            <span class="pill">Linux</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <div class="skill-group-label">Integrations <span
-              style="margin-left:auto;font-size:0.6rem;color:var(--muted)">7 skills</span></div>
-          <div class="skill-pills">
-            <span class="pill">Firebase Admin</span>
-            <span class="pill">Google OAuth</span>
-            <span class="pill">Facebook OAuth</span>
-            <span class="pill">FCM</span>
-            <span class="pill">Web Push (VAPID)</span>
-            <span class="pill">SendGrid</span>
-            <span class="pill">Vimeo</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <div class="skill-group-label">Observability &amp; Testing <span
-              style="margin-left:auto;font-size:0.6rem;color:var(--muted)">6 skills</span></div>
-          <div class="skill-pills">
-            <span class="pill key-term">Grafana</span>
-            <span class="pill">Loki</span>
-            <span class="pill">Promtail</span>
-            <span class="pill">LangSmith</span>
-            <span class="pill key-term">Pytest</span>
-            <span class="pill">Playwright</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+      <div class="slider-viewport">
+        <div class="slider-track" id="cw-track">
 
-  <!-- EXPERIENCE -->
-  <section class="section" id="experience">
-    <div class="section-inner">
-      <p class="section-label reveal">// 03 · experience</p>
-      <h2 class="section-title reveal">Where I've <span>worked</span></h2>
-      <div class="timeline">
-        <!-- Current Role -->
-        <div class="timeline-item open reveal" data-count-experience="true">
-          <div class="tl-dot"></div>
-          <div class="tl-header" onclick="toggleTl(this)">
-            <div>
-              <div class="tl-title-row">
-                <div class="tl-role">Backend Engineer · Applied AI <span class="current-badge">Current</span></div>
-                <div class="tl-caret" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-                    stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9" />
-                  </svg>
+          <article class="media-card searchable" data-modal="exp-invest"
+            data-search="investment operations platform flask postgresql redis celery docker github actions aws ec2 playwright grafana loki promtail pytest multi-tenant rbac mcp arraypointer">
+            <div class="card-poster">
+              <div class="poster-top">
+                <span class="poster-ep">E01 · Current</span>
+                <span class="poster-status"><span class="dot"></span>In Production</span>
+              </div>
+              <div class="poster-bottom">
+                <div>
+                  <div class="poster-role">Backend Engineer · Applied AI</div>
+                  <div class="card-sub">ArrayPointer Pvt. Ltd. · Oct 2025 – Present</div>
+                </div>
+                <div class="play-circle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
                 </div>
               </div>
-              <div class="tl-company">ArrayPointer Pvt. Ltd., Pune</div>
+              <div class="cw-progress-track"><div class="cw-progress-fill" style="width: 82%;"></div></div>
             </div>
-            <div class="tl-date">Oct 2025 – Present</div>
-          </div>
-          <div class="tl-cards open">
-            <!-- Project 1: Investment Operations Platform -->
-            <div class="domain-card">
-              <div style="display:flex;gap:6px;margin-bottom:0.8rem;align-items:center">
-                <span style="width:10px;height:10px;border-radius:50%;background:#ff5f57"></span>
-                <span style="width:10px;height:10px;border-radius:50%;background:#ffbd2e"></span>
-                <span style="width:10px;height:10px;border-radius:50%;background:#28c840"></span>
-                <span style="font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--muted);margin-left:0.5rem">🏦
-                  Backend · Investment Ops</span>
-              </div>
-              <div class="domain-card-tag">🏦 Backend · Investment Ops</div>
-              <div class="domain-card-title">Investment Operations Platform</div>
-              <div class="domain-card-desc">Multi-tenant backend with query-level data isolation across users,
-                portfolios, and organizations, combining Mutual Fund &amp; PMS portfolio reviews, CRM, task workflows,
-                automated imports, and domain-aware MCP tooling.</div>
-              <div class="contrib-label">Key Contributions</div>
-              <ul class="contrib-list">
-                <li>Architected a <span class="kw">multi-tenant backend</span> with query-level data isolation across
-                  users, portfolios, and organizations on a shared PostgreSQL schema; added <span class="kw">Redis</span>
-                  session caching and sustained <span class="metric">80%+</span> <span class="kw">Pytest</span>
-                  coverage. Built the end-to-end Dockerized CI/CD pipeline, with a scale plan of one Docker instance per
-                  organization.</li>
-                <li>Built portfolio review for <span class="kw">Mutual Funds and PMS</span> with family-level views (a
-                  family head sees all members' data, with member filters), plus client-facing APIs so end clients can
-                  view their portfolios and the tasks raised against them.</li>
-                <li>Built a <span class="kw">JIRA-style task system</span> with comments, attachments, and activity
-                  tracking, PDF/Excel export, and auto-generated MoM delivered to clients; added <span
-                    class="kw">CRM</span> for clients and leads with dedicated CRM tasks, and three exportable report
-                  types (CRM, Task, Employee).</li>
-                <li>Automated <span class="kw">InvestWell mutual fund imports</span> (4 files: Schemes, All ARNs, CAS,
-                  Transactions) and PMS data collection using <span class="kw">Playwright</span> and web scraping,
-                  saving <span class="metric">~1.5–2 hrs/week</span> and putting MF and PMS holdings in one client view
-                  for portfolio analysis.</li>
-                <li>Built an <span class="kw">NSE rejected-order tracker</span> (NSE APIs, DB storage, searchable UI,
-                  reorder/cancel marking with comments, status, and priority), replacing a <span class="metric">~5-minute</span>
-                  manual lookup per order.</li>
-                <li>Implemented <span class="kw">5-level RBAC</span> (User → Role → Feature → Sub-Feature → CRUD action)
-                  with session tracking, feature-scoped API keys for future AI integrations, compliance checks (Nominee,
-                  KYC, FATCA), certification tracking, <span class="kw">Web Push</span>, and meeting reminders.</li>
-                <li>Set up <span class="kw">Promtail → Loki → Grafana</span> observability and a domain-specific <span
-                    class="kw">MCP server</span> that exposes platform data to LLM clients using business terminology.
-                </li>
-              </ul>
-              <div class="domain-card-stack">
+            <div class="card-body">
+              <h3 class="card-title">Investment Operations Platform</h3>
+              <p class="card-desc">Multi-tenant backend with query-level data isolation across users, portfolios, and organizations, combining Mutual Fund &amp; PMS reviews, JIRA-style task workflows, automated imports, and domain-aware MCP tooling.</p>
+              <div class="card-highlight">Impact: <span>80%+ Pytest</span> · <span>5-level RBAC</span> · <span>~2 hrs/wk saved</span></div>
+              <div class="card-tags">
                 <span class="stack-chip">Flask</span>
                 <span class="stack-chip">PostgreSQL</span>
                 <span class="stack-chip">Redis</span>
-                <span class="stack-chip">Celery</span>
                 <span class="stack-chip">Docker</span>
-                <span class="stack-chip">GitHub Actions</span>
-                <span class="stack-chip">AWS EC2</span>
-                <span class="stack-chip">Playwright</span>
                 <span class="stack-chip">Grafana</span>
-                <span class="stack-chip">Loki</span>
-                <span class="stack-chip">Promtail</span>
-                <span class="stack-chip">Pytest</span>
+              </div>
+              <div class="card-footer-actions">
+                <span>7 Key Contributions</span>
+                <span class="inspect-link">Inspect ›</span>
               </div>
             </div>
+          </article>
 
-            <!-- Project 2: AI Exam Evaluation System + CRM -->
-            <div class="domain-card">
-              <div style="display:flex;gap:6px;margin-bottom:0.8rem;align-items:center">
-                <span style="width:10px;height:10px;border-radius:50%;background:#ff5f57"></span>
-                <span style="width:10px;height:10px;border-radius:50%;background:#ffbd2e"></span>
-                <span style="width:10px;height:10px;border-radius:50%;background:#28c840"></span>
-                <span style="font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--muted);margin-left:0.5rem">🤖
-                  Applied AI · Computer Vision</span>
+          <article class="media-card searchable" data-modal="exp-exam"
+            data-search="ai exam evaluation system crm python opencv pillow llm apis aws ec2 computer vision edtech">
+            <div class="card-poster">
+              <div class="poster-top">
+                <span class="poster-ep">E02 · Current</span>
+                <span class="poster-status"><span class="dot"></span>In Development</span>
               </div>
-              <div class="domain-card-tag">🤖 Applied AI · EdTech</div>
-              <div class="domain-card-title">AI Exam Evaluation System + CRM</div>
-              <div class="domain-card-desc">Human-in-the-loop AI grading pipeline that evaluates answer sheets,
-                renders teacher-style annotated images, generates per-question feedback, and powers B2B/B2C CRM
-                operations.</div>
-              <div class="contrib-label">Key Contributions</div>
-              <ul class="contrib-list">
-                <li>Building a <span class="kw">human-in-the-loop AI evaluation system</span> that grades answer sheets,
-                  renders annotated images the way a teacher marks a paper, and generates per-question summaries for
-                  students (in development).</li>
-                <li>Cut evaluation cost from <span class="metric">₹6–7 to ₹1.20</span> per test (<span
-                    class="metric">~80%</span>; 2 input and 2 output images) by analyzing images with <span
-                    class="kw">OpenCV</span> first, sending only the extracted data to the LLM, and having <span
-                    class="kw">Pillow</span> render the annotations from the model's instructions, with prompt
-                  engineering and batching.</li>
-                <li>Built the <span class="kw">CRM</span> for B2B and B2C customers.</li>
-              </ul>
-              <div class="domain-card-stack">
+              <div class="poster-bottom">
+                <div>
+                  <div class="poster-role">Backend Engineer · Applied AI</div>
+                  <div class="card-sub">ArrayPointer Pvt. Ltd. · Oct 2025 – Present</div>
+                </div>
+                <div class="play-circle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                </div>
+              </div>
+              <div class="cw-progress-track"><div class="cw-progress-fill" style="width: 68%;"></div></div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">AI Exam Evaluation System + CRM</h3>
+              <p class="card-desc">Human-in-the-loop AI grading pipeline that evaluates answer sheets, renders teacher-style annotated images, generates per-question feedback, and powers B2B/B2C CRM operations.</p>
+              <div class="card-highlight">Cost Cut: <span>₹6–7 → ₹1.20/test (~80%)</span> via OpenCV + Pillow</div>
+              <div class="card-tags">
                 <span class="stack-chip">Python</span>
                 <span class="stack-chip">OpenCV</span>
                 <span class="stack-chip">Pillow</span>
                 <span class="stack-chip">LLM APIs</span>
                 <span class="stack-chip">AWS EC2</span>
               </div>
-            </div>
-
-            <!-- Project 3: Government-Backed Social Platform -->
-            <div class="domain-card">
-              <div style="display:flex;gap:6px;margin-bottom:0.8rem;align-items:center">
-                <span style="width:10px;height:10px;border-radius:50%;background:#ff5f57"></span>
-                <span style="width:10px;height:10px;border-radius:50%;background:#ffbd2e"></span>
-                <span style="width:10px;height:10px;border-radius:50%;background:#28c840"></span>
-                <span style="font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--muted);margin-left:0.5rem">🌍
-                  Backend Lead · Social Platform</span>
+              <div class="card-footer-actions">
+                <span>3 Key Contributions</span>
+                <span class="inspect-link">Inspect ›</span>
               </div>
-              <div class="domain-card-tag">🌍 Backend Lead · Social Platform</div>
-              <div class="domain-card-title">Government-Backed Social Platform</div>
-              <div class="domain-card-desc">Maharashtra Government-related social platform for the NRI community
-                unifying Super-Admin, Government Officials, and General User apps on a single encrypted backend.</div>
-              <div class="contrib-label">Key Contributions</div>
-              <ul class="contrib-list">
-                <li><span class="kw">Backend lead</span> for a Maharashtra Government-related social platform for the
-                  NRI community: three applications (Super-Admin, Government Officials, General User) on one shared
-                  backend, including a help-request workflow. Set up the initial architecture, converted requirements
-                  into backend logic, delegated tasks, led two developers, ran code reviews, and owned bug fixes, code
-                  quality, and deployments.</li>
-                <li>Implemented backend <span class="kw">hybrid AES/RSA payload encryption</span> (client session key
-                  unwrapped with the server's RSA private key, then used to decrypt requests and encrypt responses),
-                  <span class="kw">Redis</span>-based user- and IP-level rate limiting, and XSS and SQL injection
-                  protection.
-                </li>
-                <li>Researched and applied <span class="kw">GDPR-driven</span> design and deployment decisions.</li>
-                <li>Built <span class="kw">Firebase OTP verification</span> with backend token validation
-                  (firebase-admin), <span class="kw">Google and Facebook OAuth</span>, <span class="kw">FCM</span> push
-                  notifications, and LinkedIn-style grouped search across People, Posts, Organizations, and Events.</li>
-              </ul>
-              <div class="domain-card-stack">
+            </div>
+          </article>
+
+          <article class="media-card searchable" data-modal="exp-gov"
+            data-search="government backed social platform backend lead fastapi postgresql redis firebase aes rsa encryption gdpr oauth fcm">
+            <div class="card-poster">
+              <div class="poster-top">
+                <span class="poster-ep">E03 · Backend Lead</span>
+                <span class="poster-status"><span class="dot"></span>Pre-launch</span>
+              </div>
+              <div class="poster-bottom">
+                <div>
+                  <div class="poster-role">Backend Lead · Social Platform</div>
+                  <div class="card-sub">ArrayPointer Pvt. Ltd. · Oct 2025 – Present</div>
+                </div>
+                <div class="play-circle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                </div>
+              </div>
+              <div class="cw-progress-track"><div class="cw-progress-fill" style="width: 94%;"></div></div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Government-Backed Social Platform</h3>
+              <p class="card-desc">Maharashtra Government-related social platform for the NRI community unifying Super-Admin, Government Officials, and General User apps on a single encrypted backend.</p>
+              <div class="card-highlight">Security: <span>Hybrid AES/RSA</span> · <span>GDPR</span> · <span>Led 2 Devs</span></div>
+              <div class="card-tags">
                 <span class="stack-chip">FastAPI</span>
                 <span class="stack-chip">PostgreSQL</span>
                 <span class="stack-chip">Redis</span>
                 <span class="stack-chip">Firebase</span>
               </div>
-            </div>
-
-            <!-- Project 4: Stock Analysis and Decision System -->
-            <div class="domain-card">
-              <div style="display:flex;gap:6px;margin-bottom:0.8rem;align-items:center">
-                <span style="width:10px;height:10px;border-radius:50%;background:#ff5f57"></span>
-                <span style="width:10px;height:10px;border-radius:50%;background:#ffbd2e"></span>
-                <span style="width:10px;height:10px;border-radius:50%;background:#28c840"></span>
-                <span style="font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--muted);margin-left:0.5rem">📈
-                  Quant &amp; Data Pipeline</span>
+              <div class="card-footer-actions">
+                <span>4 Key Contributions</span>
+                <span class="inspect-link">Inspect ›</span>
               </div>
-              <div class="domain-card-tag">📈 Backend · Quantitative Analytics</div>
-              <div class="domain-card-title">Stock Analysis and Decision System</div>
-              <div class="domain-card-desc">Automated equity screening and backtesting engine covering 2,100+ Indian
-                equities and ETFs across multi-indicator momentum and all-weather strategies.</div>
-              <div class="contrib-label">Key Contributions</div>
-              <ul class="contrib-list">
-                <li>Architected the backend and database and built the <span class="kw">daily data-preparation
-                    automation</span> and the <span class="kw">strategy backtesting engine</span>, implementing the
-                  client's analysis logic in code.</li>
-                <li>Covers <span class="metric">2,100+</span> stocks with up to <span class="metric">5 years</span> of
-                  history across Bees, Nifty 500, and Nifty 750 universes; ranks stocks by confidence from <span
-                    class="metric">10 indicators</span> (DEMA, RSI, and others) and drives buy/sell strategies for
-                  all-weather and momentum modes.</li>
-              </ul>
-              <div class="domain-card-stack">
+            </div>
+          </article>
+
+          <article class="media-card searchable" data-modal="exp-stock"
+            data-search="stock analysis decision system quantitative analytics python postgresql automation backtesting nifty 500 750">
+            <div class="card-poster">
+              <div class="poster-top">
+                <span class="poster-ep">E04 · Quant</span>
+                <span class="poster-status"><span class="dot"></span>Backtesting</span>
+              </div>
+              <div class="poster-bottom">
+                <div>
+                  <div class="poster-role">Backend · Quantitative Analytics</div>
+                  <div class="card-sub">ArrayPointer Pvt. Ltd. · Oct 2025 – Present</div>
+                </div>
+                <div class="play-circle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                </div>
+              </div>
+              <div class="cw-progress-track"><div class="cw-progress-fill" style="width: 90%;"></div></div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Stock Analysis &amp; Decision System</h3>
+              <p class="card-desc">Automated equity screening and backtesting engine covering 2,100+ Indian equities and ETFs across multi-indicator momentum and all-weather strategies.</p>
+              <div class="card-highlight">Scale: <span>2,100+ Stocks</span> · <span>5 Yrs History</span> · <span>10 Indicators</span></div>
+              <div class="card-tags">
                 <span class="stack-chip">Python</span>
                 <span class="stack-chip">PostgreSQL</span>
                 <span class="stack-chip">Automation</span>
               </div>
-            </div>
-
-            <!-- Project 5: LMS/CMS Platform -->
-            <div class="domain-card">
-              <div style="display:flex;gap:6px;margin-bottom:0.8rem;align-items:center">
-                <span style="width:10px;height:10px;border-radius:50%;background:#ff5f57"></span>
-                <span style="width:10px;height:10px;border-radius:50%;background:#ffbd2e"></span>
-                <span style="width:10px;height:10px;border-radius:50%;background:#28c840"></span>
-                <span style="font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--muted);margin-left:0.5rem">🎓
-                  Backend · LMS/CMS</span>
+              <div class="card-footer-actions">
+                <span>2 Key Contributions</span>
+                <span class="inspect-link">Inspect ›</span>
               </div>
-              <div class="domain-card-tag">🎓 Backend · LMS/CMS</div>
-              <div class="domain-card-title">LMS/CMS Platform</div>
-              <div class="domain-card-desc">FastAPI and PostgreSQL learning and content management backend supporting
-                verified onboarding, video streaming, and S3-backed certificates.</div>
-              <div class="contrib-label">Key Contributions</div>
-              <ul class="contrib-list">
-                <li>Built backend APIs for an <span class="kw">LMS/CMS</span>: email-verified authentication (<span
-                    class="kw">SendGrid</span>), admin course and student management with <span class="kw">Vimeo</span>
-                  video integration, and student-facing course access and certificate retrieval backed by <span
-                    class="kw">AWS S3</span>.</li>
-              </ul>
-              <div class="domain-card-stack">
+            </div>
+          </article>
+
+          <article class="media-card searchable" data-modal="exp-lms"
+            data-search="lms cms platform fastapi postgresql sendgrid vimeo aws s3">
+            <div class="card-poster">
+              <div class="poster-top">
+                <span class="poster-ep">E05 · EdTech</span>
+                <span class="poster-status"><span class="dot"></span>Shipped</span>
+              </div>
+              <div class="poster-bottom">
+                <div>
+                  <div class="poster-role">Backend · LMS/CMS</div>
+                  <div class="card-sub">ArrayPointer Pvt. Ltd. · Oct 2025 – Present</div>
+                </div>
+                <div class="play-circle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                </div>
+              </div>
+              <div class="cw-progress-track"><div class="cw-progress-fill" style="width: 96%;"></div></div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">LMS / CMS Platform</h3>
+              <p class="card-desc">FastAPI and PostgreSQL learning and content management backend supporting email-verified onboarding, Vimeo video streaming, and S3-backed certificates.</p>
+              <div class="card-highlight">Stack: <span>SendGrid Auth</span> · <span>Vimeo</span> · <span>AWS S3</span></div>
+              <div class="card-tags">
                 <span class="stack-chip">FastAPI</span>
                 <span class="stack-chip">PostgreSQL</span>
                 <span class="stack-chip">SendGrid</span>
                 <span class="stack-chip">Vimeo</span>
                 <span class="stack-chip">AWS S3</span>
               </div>
+              <div class="card-footer-actions">
+                <span>Core Architecture</span>
+                <span class="inspect-link">Inspect ›</span>
+              </div>
             </div>
-          </div>
-        </div>
+          </article>
 
-        <!-- Internship (Excluded from Experience Count) -->
-        <div class="timeline-item reveal" data-count-experience="false">
-          <div class="tl-dot"></div>
-          <div class="tl-header" onclick="toggleTl(this)">
-            <div>
-              <div class="tl-title-row">
-                <div class="tl-role">Python Developer Intern</div>
-                <div class="tl-caret" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-                    stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9" />
-                  </svg>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 2: EXPLORE FEATURED BUILDS (PROJECTS) -->
+    <section class="nf-row" id="explore">
+      <div class="row-header">
+        <div class="row-title-wrap">
+          <h2 class="row-title">Explore <span>Featured Builds</span></h2>
+          <span class="row-sub">// Projects · Slide through builds &amp; click for architecture &amp; benchmarks</span>
+        </div>
+        <div class="row-controls">
+          <div class="slide-dots" id="dots-explore-track"></div>
+          <button class="row-arrow" type="button" onclick="slideRow('explore-track', -1)" aria-label="Previous slide">‹</button>
+          <button class="row-arrow" type="button" onclick="slideRow('explore-track', 1)" aria-label="Next slide">›</button>
+        </div>
+      </div>
+
+      <div class="slider-viewport">
+        <div class="slider-track" id="explore-track">
+
+          <article class="media-card searchable" data-modal="proj-solid"
+            data-search="solid-agent-harness multi-agent code analysis cli node.js langchain langgraph critic-loop parallel fan-out">
+            <div class="card-poster">
+              <div class="poster-top">
+                <span class="poster-ep">Featured · CLI</span>
+                <span class="poster-status"><span class="dot"></span>CI Passing</span>
+              </div>
+              <div class="poster-bottom">
+                <div>
+                  <div class="poster-role">Multi-Agent Code Analysis CLI</div>
+                  <div class="card-sub">github.com/Dev-Chitrang/SOLID-Agent-Harness</div>
+                </div>
+                <div class="play-circle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
                 </div>
               </div>
-              <div class="tl-company">ArrayPointer Pvt. Ltd.</div>
             </div>
-            <div class="tl-date">Dec 2023 – Apr 2024</div>
+            <div class="card-body">
+              <h3 class="card-title">SOLID-Agent-Harness</h3>
+              <p class="card-desc">Language-agnostic CLI platform running structured, graph-based LLM workflows for repository analysis, documentation generation, and code quality across six commands and five composite pipelines.</p>
+              <div class="card-highlight">Pattern: <span>Critic-Loop Retry</span> · <span>LangGraph Fan-Out</span> · <span>4 LLM Providers</span></div>
+              <div class="card-tags">
+                <span class="stack-chip">Node.js</span>
+                <span class="stack-chip">LangChain</span>
+                <span class="stack-chip">LangGraph</span>
+              </div>
+              <div class="card-footer-actions">
+                <a href="https://github.com/Dev-Chitrang/SOLID-Agent-Harness" target="_blank" rel="noopener noreferrer"
+                  onclick="event.stopPropagation()">GitHub Repo ↗</a>
+                <span class="inspect-link">View Specs ›</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="media-card searchable" data-modal="proj-redis"
+            data-search="redis clone in rust async in-memory key-value server rust tokio resp2 docker python e2e testing aof">
+            <div class="card-poster">
+              <div class="poster-top">
+                <span class="poster-ep">Systems · Rust</span>
+                <span class="poster-status"><span class="dot"></span>1,080 Benchmarks</span>
+              </div>
+              <div class="poster-bottom">
+                <div>
+                  <div class="poster-role">Async In-Memory Key-Value Server</div>
+                  <div class="card-sub">github.com/Dev-Chitrang/Redis-In-Rust</div>
+                </div>
+                <div class="play-circle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Redis Clone in Rust</h3>
+              <p class="card-desc">Async TCP in-memory key-value server in Rust implementing RESP2, 64-shard RwLock concurrency, typed data structures, Pub/Sub, and batched group-commit AOF durability.</p>
+              <div class="card-highlight">Perf: <span>~11.8K Write RPS</span> · <span>9.37× fsync speedup</span> · <span>-85.1% P99</span></div>
+              <div class="card-tags">
+                <span class="stack-chip">Rust</span>
+                <span class="stack-chip">Tokio</span>
+                <span class="stack-chip">RESP2</span>
+                <span class="stack-chip">Docker</span>
+                <span class="stack-chip">Python E2E</span>
+              </div>
+              <div class="card-footer-actions">
+                <a href="https://github.com/Dev-Chitrang/Redis-In-Rust" target="_blank" rel="noopener noreferrer"
+                  onclick="event.stopPropagation()">GitHub Repo ↗</a>
+                <span class="inspect-link">View Specs ›</span>
+              </div>
+            </div>
+          </article>
+
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 3: CORE TECH STACK -->
+    <section class="nf-row" id="tech-stack">
+      <div class="row-header">
+        <div class="row-title-wrap">
+          <h2 class="row-title">Core <span>Tech Stack</span></h2>
+          <span class="row-sub">// 46 tools &amp; frameworks across 7 domains</span>
+        </div>
+        <div class="row-controls">
+          <div class="slide-dots" id="dots-skills-track"></div>
+          <button class="row-arrow" type="button" onclick="slideRow('skills-track', -1)" aria-label="Previous slide">‹</button>
+          <button class="row-arrow" type="button" onclick="slideRow('skills-track', 1)" aria-label="Next slide">›</button>
+        </div>
+      </div>
+
+      <div class="slider-viewport">
+        <div class="slider-track skills-slider" id="skills-track">
+
+          <div class="skill-card searchable" data-search="languages python rust javascript sql">
+            <div class="skill-group-label">Languages <span style="margin-left:auto;color:var(--muted)">4</span></div>
+            <div class="skill-pills">
+              <span class="pill key-term">Python</span>
+              <span class="pill key-term">Rust</span>
+              <span class="pill">JavaScript</span>
+              <span class="pill">SQL</span>
+            </div>
           </div>
-          <div class="tl-cards">
-            <div class="domain-card">
-              <div style="display:flex;gap:6px;margin-bottom:0.8rem;align-items:center">
-                <span style="width:10px;height:10px;border-radius:50%;background:#ff5f57"></span>
-                <span style="width:10px;height:10px;border-radius:50%;background:#ffbd2e"></span>
-                <span style="width:10px;height:10px;border-radius:50%;background:#28c840"></span>
-                <span style="font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--muted);margin-left:0.5rem">📄
-                  Data Engineering</span>
-              </div>
-              <div class="domain-card-tag">📄 Data Engineering</div>
-              <div class="domain-card-title">Document Parsing Pipeline</div>
-              <div class="domain-card-desc">Automated PDF parsing for electricity bills and CAS statements — cutting
-                manual extraction effort by <strong>~70%</strong>.</div>
-              <div class="contrib-label">Key Contributions</div>
-              <ul class="contrib-list">
-                <li>Combined <span class="kw">PyPDF2</span>, <span class="kw">Camelot</span>, and <span
-                    class="kw">Tabula</span> to build a layout-agnostic extraction layer</li>
-                <li>Delivered clean, structured <span class="kw">JSON</span> output from inconsistent document formats
-                </li>
-                <li>Reduced manual data extraction effort by <span class="metric">~70%</span></li>
-              </ul>
-              <div class="domain-card-stack"><span class="stack-chip">Python</span><span
-                  class="stack-chip">PyPDF2</span><span class="stack-chip">Camelot</span><span
-                  class="stack-chip">Tabula</span><span class="stack-chip">Pandas</span></div>
+
+          <div class="skill-card searchable" data-search="backend systems fastapi flask rest apis celery rbac multi-tenancy rate limiting hybrid encryption aes rsa resp2 tokio node.js">
+            <div class="skill-group-label">Backend / Systems <span style="margin-left:auto;color:var(--muted)">11</span></div>
+            <div class="skill-pills">
+              <span class="pill key-term">FastAPI</span>
+              <span class="pill key-term">Flask</span>
+              <span class="pill">REST APIs</span>
+              <span class="pill">Celery</span>
+              <span class="pill">RBAC</span>
+              <span class="pill">Multi-tenancy</span>
+              <span class="pill">Rate Limiting</span>
+              <span class="pill">Hybrid Encryption (AES/RSA)</span>
+              <span class="pill">RESP2 Protocol</span>
+              <span class="pill">Tokio</span>
+              <span class="pill">Node.js</span>
             </div>
-            <div class="domain-card">
-              <div style="display:flex;gap:6px;margin-bottom:0.8rem;align-items:center">
-                <span style="width:10px;height:10px;border-radius:50%;background:#ff5f57"></span>
-                <span style="width:10px;height:10px;border-radius:50%;background:#ffbd2e"></span>
-                <span style="width:10px;height:10px;border-radius:50%;background:#28c840"></span>
-                <span style="font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--muted);margin-left:0.5rem">📈
-                  Machine Learning</span>
-              </div>
-              <div class="domain-card-tag">📈 Machine Learning</div>
-              <div class="domain-card-title">Revenue Forecasting Model</div>
-              <div class="domain-card-desc">Built a time-series forecasting model using XGBoost with incremental
-                learning — accuracy improved <strong>~20%</strong> as new data flowed in.</div>
-              <div class="contrib-label">Key Contributions</div>
-              <ul class="contrib-list">
-                <li>Implemented <span class="kw">XGBoost</span>-based forecasting with incremental learning strategy
-                </li>
-                <li>Model accuracy improved <span class="metric">~20%</span> as new data was ingested over time</li>
-                <li>Structured for production use with minimal retraining cost</li>
-              </ul>
-              <div class="domain-card-stack"><span class="stack-chip">Python</span><span
-                  class="stack-chip">XGBoost</span><span class="stack-chip">Pandas</span><span
-                  class="stack-chip">Scikit-learn</span></div>
+          </div>
+
+          <div class="skill-card searchable" data-search="databases caching postgresql redis schema design indexing query optimisation">
+            <div class="skill-group-label">Databases &amp; Caching <span style="margin-left:auto;color:var(--muted)">5</span></div>
+            <div class="skill-pills">
+              <span class="pill key-term">PostgreSQL</span>
+              <span class="pill key-term">Redis</span>
+              <span class="pill">Schema Design</span>
+              <span class="pill">Indexing</span>
+              <span class="pill">Query Optimisation</span>
             </div>
+          </div>
+
+          <div class="skill-card searchable" data-search="ai agent frameworks langchain langgraph mcp llamaindex claude api prompt engineering opencv pillow">
+            <div class="skill-group-label">AI &amp; Agent Frameworks <span style="margin-left:auto;color:var(--muted)">8</span></div>
+            <div class="skill-pills">
+              <span class="pill key-term">LangChain</span>
+              <span class="pill key-term">LangGraph</span>
+              <span class="pill key-term">MCP</span>
+              <span class="pill">LlamaIndex</span>
+              <span class="pill">Claude API</span>
+              <span class="pill">Prompt Engineering</span>
+              <span class="pill">OpenCV</span>
+              <span class="pill">Pillow</span>
+            </div>
+          </div>
+
+          <div class="skill-card searchable" data-search="cloud devops aws ec2 s3 docker github actions ci cd linux">
+            <div class="skill-group-label">Cloud &amp; DevOps <span style="margin-left:auto;color:var(--muted)">5</span></div>
+            <div class="skill-pills">
+              <span class="pill key-term">AWS (EC2, S3)</span>
+              <span class="pill key-term">Docker</span>
+              <span class="pill">GitHub Actions</span>
+              <span class="pill">CI/CD</span>
+              <span class="pill">Linux</span>
+            </div>
+          </div>
+
+          <div class="skill-card searchable" data-search="integrations firebase admin google oauth facebook oauth fcm web push vapid sendgrid vimeo">
+            <div class="skill-group-label">Integrations <span style="margin-left:auto;color:var(--muted)">7</span></div>
+            <div class="skill-pills">
+              <span class="pill">Firebase Admin</span>
+              <span class="pill">Google OAuth</span>
+              <span class="pill">Facebook OAuth</span>
+              <span class="pill">FCM</span>
+              <span class="pill">Web Push (VAPID)</span>
+              <span class="pill">SendGrid</span>
+              <span class="pill">Vimeo</span>
+            </div>
+          </div>
+
+          <div class="skill-card searchable" data-search="observability testing grafana loki promtail langsmith pytest playwright">
+            <div class="skill-group-label">Observability &amp; Testing <span style="margin-left:auto;color:var(--muted)">6</span></div>
+            <div class="skill-pills">
+              <span class="pill key-term">Grafana</span>
+              <span class="pill">Loki</span>
+              <span class="pill">Promtail</span>
+              <span class="pill">LangSmith</span>
+              <span class="pill key-term">Pytest</span>
+              <span class="pill">Playwright</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 4: RESEARCH & EDUCATION -->
+    <section class="nf-row" id="specials">
+      <div class="row-header">
+        <div class="row-title-wrap">
+          <h2 class="row-title">Research, Education &amp; <span>Credentials</span></h2>
+          <span class="row-sub">// Published Paper, Degree &amp; AICTE Certifications</span>
+        </div>
+      </div>
+
+      <div class="slider-viewport">
+        <div class="slider-track" id="specials-track">
+          <article class="media-card searchable"
+            data-search="corporate credit rating analysis using ai sentiment analysis ijircce published research"
+            onclick="window.open('https://www.ijircce.com/admin/main/storage/app/pdf/LZvBGcl6LMJGAixiFi9ntsF9iDW4cEdKAlISQzhy.pdf','_blank')">
+            <div class="card-poster">
+              <div class="poster-top">
+                <span class="poster-ep">Published · Nov 2024</span>
+                <span class="poster-status"><span class="dot"></span>Peer-Reviewed</span>
+              </div>
+              <div class="poster-bottom">
+                <div>
+                  <div class="poster-role">IJIRCCE Journal Publication</div>
+                  <div class="card-sub">AI &amp; Financial Sentiment Analysis</div>
+                </div>
+                <div class="play-circle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Corporate Credit Rating Analysis using AI &amp; Sentiment Analysis</h3>
+              <p class="card-desc">International Journal of Innovative Research in Computer and Communication Engineering.</p>
+              <div class="card-footer-actions">
+                <a href="https://github.com/Dev-Chitrang/Final-year-project/tree/Backend" target="_blank"
+                  onclick="event.stopPropagation()">Code Repo ↗</a>
+                <span class="inspect-link">Read Paper ↗</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="media-card searchable"
+            data-search="education b.e. computer engineering savitribai phule pune university 8.56 cgpa 2021 2025">
+            <div class="card-poster">
+              <div class="poster-top">
+                <span class="poster-ep">🎓 Education · 2021–2025</span>
+                <span class="poster-status"><span class="dot"></span>8.56 CGPA</span>
+              </div>
+              <div class="poster-bottom">
+                <div>
+                  <div class="poster-role">Bachelor of Engineering</div>
+                  <div class="card-sub">Savitribai Phule Pune University</div>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">B.E. Computer Engineering</h3>
+              <p class="card-desc">Graduated from Savitribai Phule Pune University, Pune with an 8.56 CGPA.</p>
+              <div class="card-tags">
+                <span class="stack-chip">CGPA: 8.56</span>
+                <span class="stack-chip">Pune, India</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="media-card searchable"
+            data-search="certifications ibm ai cloud vois ai data analysis aicte certified">
+            <div class="card-poster">
+              <div class="poster-top">
+                <span class="poster-ep">✓ Verified Credentials</span>
+                <span class="poster-status"><span class="dot"></span>AICTE Certified</span>
+              </div>
+              <div class="poster-bottom">
+                <div>
+                  <div class="poster-role">Industry Certifications</div>
+                  <div class="card-sub">Cloud &amp; Applied AI</div>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">IBM AI &amp; Cloud · VOIS AI &amp; Data Analysis</h3>
+              <p class="card-desc">Dual AICTE-certified credentials in enterprise cloud architecture, artificial intelligence workflows, and data analysis.</p>
+              <div class="card-tags">
+                <span class="stack-chip">IBM AI &amp; Cloud</span>
+                <span class="stack-chip">VOIS AI &amp; Data</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 5: ABOUT & CONTACT -->
+    <section class="nf-row" id="profile">
+      <div class="row-header">
+        <div class="row-title-wrap">
+          <h2 class="row-title">Behind the Code &amp; <span>Connect</span></h2>
+          <span class="row-sub">// About, Focus Areas &amp; Direct Links</span>
+        </div>
+      </div>
+
+      <div class="profile-grid">
+        <div class="profile-box">
+          <div class="profile-top">
+            <div class="coin-outer">
+              <div class="coin-ring" style="animation-direction:reverse;animation-duration:10s;">
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="rg2" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#E50914" stop-opacity="1" />
+                      <stop offset="35%" stop-color="#E50914" stop-opacity="0.08" />
+                      <stop offset="65%" stop-color="#E50914" stop-opacity="0.9" />
+                      <stop offset="100%" stop-color="#E50914" stop-opacity="0.12" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="100" cy="100" r="95" fill="none" stroke="url(#rg2)" stroke-width="3" />
+                </svg>
+              </div>
+              <div class="coin-inner">
+                <div class="coin-wrap no-flip">
+                  <div class="coin" style="width:128px;height:128px;">
+                    <div class="coin-face" style="background:linear-gradient(135deg,#3a0a0e,#141414);">
+                      <img src="images/about.jpeg" alt="Chitrang Potdar"
+                        style="width:128px;height:128px;object-fit:cover;border-radius:50%;" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="profile-bio">
+              <p>Backend engineer who starts from the <strong>core problem</strong> and picks the simplest architecture that holds up, so systems stay maintainable long after release.</p>
+              <p>I design <strong>correctness, security, concurrency, and failure modes</strong> in from the first schema, and build AI features as <strong>structured, cost-aware workflows</strong> rather than one-shot prompts.</p>
+            </div>
+          </div>
+
+          <div class="focus-list">
+            <span class="focus-chip">Backend Architecture &amp; Multi-Tenancy</span>
+            <span class="focus-chip">Security, RBAC &amp; Hybrid Encryption</span>
+            <span class="focus-chip">Structured, Cost-Aware AI Workflows</span>
+            <span class="focus-chip">Multi-Agent &amp; MCP Server Development</span>
+            <span class="focus-chip">CI/CD &amp; Observability</span>
+          </div>
+
+          <div class="stats-row">
+            <div>
+              <div class="stat-num" id="experience-stat">1+ Year</div>
+              <div class="stat-label">Experience</div>
+            </div>
+            <div>
+              <div class="stat-num">5</div>
+              <div class="stat-label">Systems Built</div>
+            </div>
+            <div>
+              <div class="stat-num">8.56</div>
+              <div class="stat-label">B.E. CGPA</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-box">
+          <div>
+            <div class="modal-sec-label" style="margin-bottom:0.65rem;">Let's Connect</div>
+            <p style="font-size:0.9rem;color:var(--muted);margin-bottom:1.1rem;">Open to Backend Engineer · Applied AI roles. Building something interesting in Backend, APIs, or AI-powered systems? Reach out directly.</p>
+            <div class="contact-cards">
+              <a href="mailto:potdarchitrang4@gmail.com" class="contact-item contact-wide">
+                <div class="contact-icon">✉️</div>
+                <div class="contact-text">
+                  <div class="contact-type">Email</div>
+                  <div class="contact-val">potdarchitrang4@gmail.com</div>
+                </div>
+              </a>
+
+              <a href="https://linkedin.com/in/chitrang-potdar" target="_blank" rel="noopener noreferrer" class="contact-item">
+                <div class="contact-icon">💼</div>
+                <div class="contact-text">
+                  <div class="contact-type">LinkedIn</div>
+                  <div class="contact-val">linkedin.com/in/chitrang-potdar</div>
+                </div>
+              </a>
+              <a href="https://github.com/Dev-Chitrang" target="_blank" rel="noopener noreferrer" class="contact-item">
+                <div class="contact-icon">🐙</div>
+                <div class="contact-text">
+                  <div class="contact-type">GitHub</div>
+                  <div class="contact-val">github.com/Dev-Chitrang</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+            <a href="resume/Chitrang_Potdar_Resume.pdf" download="Chitrang_Potdar_Resume.pdf" class="btn-nf-play" style="flex:1;justify-content:center;">
+              Download Resume
+            </a>
+            <a href="resume/Chitrang_Potdar_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-nf-info" style="flex:1;justify-content:center;">
+              View PDF
+            </a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- PROJECTS -->
-  <section class="section" id="projects">
-    <div class="section-inner">
-      <p class="section-label reveal">// 04 · projects</p>
-      <h2 class="section-title reveal">Things I've <span>built</span></h2>
-      <div class="projects-grid reveal-stagger">
+  </main>
 
-        <div class="project-card" onclick="window.open('https://github.com/Dev-Chitrang/SOLID-Agent-Harness','_blank')">
-          <div class="project-title">SOLID-Agent-Harness — Multi-Agent Code Analysis CLI</div>
-          <div class="project-date">Multi-Agent CLI · Node.js<a
-              href="https://github.com/Dev-Chitrang/SOLID-Agent-Harness/actions/workflows/ci.yml" target="_blank"
-              class="ci-badge" onclick="event.stopPropagation()"><span class="ci-badge-dot"></span>CI passing</a></div>
-          <div class="project-desc">Language-agnostic CLI platform running structured, graph-based LLM workflows for
-            repository analysis, documentation generation, and code quality across six commands and five composite
-            pipelines.</div>
-          <ul class="proj-features">
-            <li>Built a <span class="kw">language-agnostic CLI platform</span> that runs structured, graph-based LLM
-              workflows for repository analysis, documentation generation, and code quality: <span class="metric">six
-                commands</span> (audit, bugs, docs, readme, review, explain) plus <span class="metric">five composite
-                workflows</span>.</li>
-            <li>Implemented a <span class="kw">critic-loop pattern</span> per graph (Agent → Critic → conditional retry)
-              that exits on a quality-score threshold or iteration cap, improving reliability over single-pass agent
-              calls.</li>
-            <li>Designed composite commands using <span class="kw">LangGraph parallel fan-out</span> with a barrier-join
-              summary node, running multiple analysis graphs concurrently and synthesizing one executive report.</li>
-            <li>Built a <span class="kw">provider-abstraction layer</span> (OpenAI, Anthropic, Gemini, NVIDIA) swappable
-              without changing graph code, and <span class="kw">registry-driven command dispatch</span> so a new command
-              ships with a folder and a registry entry alone.</li>
-          </ul>
-          <div class="project-stack"><span class="stack-chip">Node.js</span><span
-              class="stack-chip">LangChain</span><span class="stack-chip">LangGraph</span></div>
-          <a href="https://github.com/Dev-Chitrang/SOLID-Agent-Harness" target="_blank" class="project-github"
-            onclick="event.stopPropagation()">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12" />
-            </svg>
-            <span>github.com/Dev-Chitrang/SOLID-Agent-Harness</span>
-          </a>
-        </div>
-
-        <div class="project-card" onclick="window.open('https://github.com/Dev-Chitrang/Redis-In-Rust','_blank')">
-          <div class="project-title">Redis Clone in Rust — Async In-Memory Key-Value Server</div>
-          <div class="project-date">Systems Project · Rust &amp; Tokio</div>
-          <div class="project-desc">Async TCP in-memory key-value server in Rust implementing RESP2, sharded RwLock
-            concurrency, typed data structures, Pub/Sub, and batched group-commit AOF durability.</div>
-          <ul class="proj-features">
-            <li>Built an <span class="kw">async TCP in-memory key-value server</span> implementing <span
-                class="kw">RESP2</span> (pipelined and fragmented frames) over a <span class="metric">64-shard</span>
-              RwLock keyspace with deadlock-free ordered multi-shard locking, sustaining up to <span
-                class="metric">~11.8K write RPS</span> multi-threaded.</li>
-            <li>Implemented <span class="kw">typed storage</span> (String, Hash, List, Set, and a size-augmented
-              AVL-tree SortedSet for <span class="metric">O(log n)</span> rank lookups), lazy plus background TTL
-              expiration, and channel/glob-pattern Pub/Sub.</li>
-            <li>Engineered <span class="kw">AOF durability</span> with startup replay and tail repair, atomic <span
-                class="kw">BGREWRITEAOF</span> compaction, and a batched group-commit writer (1 ms / 64-op) that raised
-              synchronous always-fsync write throughput <span class="metric">9.37×</span> (up to <span
-                class="metric">1,774 RPS</span> at 50 clients) and cut P99 latency <span class="metric">85.1%</span>
-              (336 ms → 50.1 ms).</li>
-            <li>Built a <span class="kw">Python end-to-end suite</span> (redis-py and raw sockets) validating
-              concurrency and atomicity, plus a <span class="metric">1,080-run</span> redis-benchmark harness sweeping
-              execution modes, client counts, pipeline depths, and AOF policies.</li>
-          </ul>
-          <div class="project-stack"><span class="stack-chip">Rust</span><span class="stack-chip">Tokio</span><span
-              class="stack-chip">RESP2</span><span class="stack-chip">Docker</span><span class="stack-chip">Python
-              (E2E testing)</span></div>
-          <a href="https://github.com/Dev-Chitrang/Redis-In-Rust" target="_blank" rel="noopener noreferrer"
-            class="project-github" onclick="event.stopPropagation()">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12" />
-            </svg>
-            <span>github.com/Dev-Chitrang/Redis-In-Rust</span>
-          </a>
-        </div>
-
-        <div class="project-card"
-          onclick="window.open('https://github.com/Dev-Chitrang/Productivity-SaaS-Ful-Stack-App','_blank')">
-          <div class="project-title">Unified Workspace — Full-Stack Productivity Suite</div>
-          <div class="project-date">Productivity platform<a
-              href="https://github.com/Dev-Chitrang/Productivity-SaaS-Ful-Stack-App/actions/workflows/ci.yml"
-              target="_blank" class="ci-badge" onclick="event.stopPropagation()"><span class="ci-badge-dot"></span>CI
-              passing</a></div>
-          <div class="project-desc">Self-hosted productivity platform unifying task management, notes, calendar
-            scheduling, WebRTC audio meetings, collaborative whiteboarding, and AI meeting analysis into one
-            application.</div>
-          <ul class="proj-features">
-            <li>Layered <span class="kw">Repository → Service → Controller</span> architecture with dependency
-              injection throughout the FastAPI backend.</li>
-            <li><span class="kw">Redis-backed meeting engine</span> with session-scoped lifecycle management and
-              WebSocket signaling for real-time audio meetings.</li>
-            <li>AI-powered meeting analysis via <span class="kw">NVIDIA NIM (Llama 3.3 70B)</span> generating
-              summaries, agenda coverage, and actionable task suggestions.</li>
-            <li><span class="kw">JWT auth</span> with Redis-backed token revocation, OTP-based 2FA, and Google
-              OAuth sign-in.</li>
-            <li>Maintained <span class="metric">100+</span> test files with <span class="metric">2,100+</span> test
-              cases using pytest-asyncio; deployed as a 6-service Dockerized stack.</li>
-          </ul>
-          <div class="project-stack"><span class="stack-chip">FastAPI</span><span class="stack-chip">React</span><span
-              class="stack-chip">PostgreSQL</span><span class="stack-chip">Redis</span><span
-              class="stack-chip">Celery</span><span class="stack-chip">Docker</span></div>
-          <a href="https://github.com/Dev-Chitrang/Productivity-SaaS-Ful-Stack-App" target="_blank"
-            rel="noopener noreferrer" class="project-github" onclick="event.stopPropagation()">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12" />
-            </svg>
-            <span>github.com/Dev-Chitrang/Productivity-SaaS-Ful-Stack-App</span>
-          </a>
-        </div>
-
+  <!-- DETAIL MODAL -->
+  <div class="nf-modal-backdrop" id="detail-modal" onclick="if(event.target===this) closeModal()">
+    <div class="nf-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-hero">
+        <button class="modal-close" type="button" onclick="closeModal()" aria-label="Close modal">✕</button>
+        <div class="modal-kicker" id="modal-kicker"></div>
+        <h3 class="modal-title" id="modal-title"></h3>
+        <div class="modal-subtitle" id="modal-subtitle"></div>
       </div>
-    </div>
-  </section>
-
-  <!-- RESEARCH -->
-  <section class="section" id="research">
-    <div class="section-inner">
-      <p class="section-label reveal">// 05 · research</p>
-      <h2 class="section-title reveal">Published <span>work</span></h2>
-      <div class="research-card reveal">
+      <div class="modal-content">
+        <p class="modal-summary" id="modal-summary"></p>
         <div>
-          <div class="research-badge">Published · Nov 2024</div>
-          <div class="research-title">Corporate Credit Rating Analysis using AI &amp; Sentiment Analysis</div>
-          <div class="research-meta">IJIRCCE · International Journal of Innovative Research in Computer and
-            Communication Engineering</div>
-          <a href="https://github.com/Dev-Chitrang/Final-year-project/tree/Backend" target="_blank"
-            class="research-link">View Repository →</a>
-          <a href="https://www.ijircce.com/admin/main/storage/app/pdf/LZvBGcl6LMJGAixiFi9ntsF9iDW4cEdKAlISQzhy.pdf"
-            target="_blank" class="research-link">View Paper →</a>
+          <div class="modal-sec-label">Key Contributions &amp; Architecture</div>
+          <ul class="modal-bullets" id="modal-bullets"></ul>
         </div>
-        <div class="research-impact">
-          <div class="impact-num" data-count-target="8.65" data-count-suffix="">8.65</div>
-          <div class="impact-label">Impact Factor</div>
+        <div>
+          <div class="modal-sec-label">Tech Stack</div>
+          <div class="card-tags" id="modal-stack"></div>
         </div>
+        <div class="modal-links" id="modal-links"></div>
       </div>
     </div>
-  </section>
-
-  <!-- EDUCATION & CERTIFICATIONS -->
-  <section class="section" id="education">
-    <div class="section-inner">
-      <p class="section-label reveal">// 06 · education &amp; certifications</p>
-      <h2 class="section-title reveal">Academic <span>Background</span></h2>
-      <div class="edu-cert-grid reveal">
-        <div class="edu-card">
-          <div class="edu-card-label">🎓 Education</div>
-          <div class="edu-cgpa" data-count-target="8.56" data-count-suffix="">8.56</div>
-          <div class="edu-cgpa-label">CGPA</div>
-          <div class="edu-degree">B.E. Computer Engineering</div>
-          <div class="edu-uni">Savitribai Phule Pune University, Pune</div>
-          <div class="edu-period">2021 – 2025</div>
-        </div>
-        <div class="cert-stack">
-          <div class="cert-card">
-            <div class="cert-check">✓</div>
-            <div class="cert-info">
-              <div class="cert-name">IBM AI &amp; Cloud</div>
-              <div class="cert-issuer">AICTE Certified</div>
-            </div>
-          </div>
-          <div class="cert-card">
-            <div class="cert-check">✓</div>
-            <div class="cert-info">
-              <div class="cert-name">VOIS AI &amp; Data Analysis</div>
-              <div class="cert-issuer">AICTE Certified</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="section" id="contact">
-    <div class="section-inner">
-      <div class="contact-inner">
-        <p class="section-label reveal">// 07 · contact</p>
-        <h2 class="section-title reveal" style="margin-bottom:1rem;">Let's <span>connect</span></h2>
-        <p class="contact-sub reveal">Open to Backend Engineer · Applied AI roles. If you're building something
-          interesting in Backend, APIs, or AI-powered systems — I'd love to hear about it.</p>
-        <div class="contact-grid reveal-stagger">
-          <a href="mailto:potdarchitrang4@gmail.com" class="contact-item">
-            <div class="contact-icon">✉️</div>
-            <div class="contact-text">
-              <div class="contact-type">Email</div>
-              <div class="contact-val">potdarchitrang4@gmail.com</div>
-            </div>
-          </a>
-          <a href="tel:+917498307771" class="contact-item">
-            <div class="contact-icon">📱</div>
-            <div class="contact-text">
-              <div class="contact-type">Phone</div>
-              <div class="contact-val">+91 7498307771</div>
-            </div>
-          </a>
-          <a href="https://linkedin.com/in/chitrang-potdar" target="_blank" class="contact-item">
-            <div class="contact-icon">💼</div>
-            <div class="contact-text">
-              <div class="contact-type">LinkedIn</div>
-              <div class="contact-val">linkedin.com/in/chitrang-potdar</div>
-            </div>
-          </a>
-          <a href="https://github.com/Dev-Chitrang" target="_blank" class="contact-item">
-            <div class="contact-icon">🐙</div>
-            <div class="contact-text">
-              <div class="contact-type">GitHub</div>
-              <div class="contact-val">github.com/Dev-Chitrang</div>
-            </div>
-          </a>
-        </div>
-        <div class="resume-btns reveal">
-          <a href="resume/Chitrang_Potdar_Resume.pdf" class="download-btn" download="Chitrang_Potdar_Resume.pdf">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17" />
-            </svg>
-            Download Resume
-          </a>
-          <a href="resume/Chitrang_Potdar_Resume.pdf" target="_blank" rel="noopener noreferrer" class="download-btn"
-            style="background:transparent;color:var(--accent);border:1.5px solid var(--accent);">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path
-                d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 17a5 5 0 100-10 5 5 0 000 10zM12 14a2 2 0 100-4 2 2 0 000 4z" />
-            </svg>
-            View Resume (PDF)
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+  </div>
 
   <!-- FOOTER -->
   <footer class="site-footer">
@@ -2742,190 +2362,338 @@
   </footer>
 
   <script>
-    // Mobile nav
-    function toggleMobileNav() {
-      const drawer = document.getElementById('mobile-drawer');
-      const hamburger = document.getElementById('hamburger');
-      const isOpen = drawer.classList.contains('open');
-      drawer.classList.toggle('open', !isOpen);
-      hamburger.classList.toggle('open', !isOpen);
+    // ── INTRO LOADER ──
+    function finishIntro() {
+      const loader = document.getElementById('cp-loader');
+      if (!loader || loader.classList.contains('fade-out')) return;
+      loader.classList.add('fade-out');
+      document.body.classList.remove('intro-active');
+      setTimeout(() => loader.remove(), 600);
     }
-    function closeMobileNav() {
-      document.getElementById('mobile-drawer').classList.remove('open');
-      document.getElementById('hamburger').classList.remove('open');
-    }
-    // Close drawer on outside click
-    document.addEventListener('click', function (e) {
-      const drawer = document.getElementById('mobile-drawer');
-      const hamburger = document.getElementById('hamburger');
-      if (drawer.classList.contains('open') && !drawer.contains(e.target) && !hamburger.contains(e.target)) {
-        closeMobileNav();
-      }
-    });
 
-    // Theme
-    function toggleTheme() {
-      const h = document.documentElement, d = h.getAttribute('data-theme') === 'dark';
-      h.setAttribute('data-theme', d ? 'light' : 'dark');
-      document.getElementById('theme-icon').textContent = d ? '☀️' : '🌙';
-      localStorage.setItem('theme', d ? 'light' : 'dark');
-    }
-    (function () {
-      const s = localStorage.getItem('theme') || 'dark';
-      document.documentElement.setAttribute('data-theme', s);
-      document.getElementById('theme-icon').textContent = s === 'light' ? '☀️' : '🌙';
+    (function buildRays() {
+      const wrap = document.getElementById('nf-rays');
+      if (!wrap) return;
+      const colors = ['#E50914', '#B20710', '#ff2a36', '#831010', '#ff5a5f', '#7a1fa2', '#2b4bff', '#ff8a00'];
+      const weights = [5, 4, 3, 3, 2, 1, 1, 1];
+      const pool = [];
+      colors.forEach((c, i) => { for (let k = 0; k < weights[i]; k++) pool.push(c); });
+      for (let i = 0; i < 70; i++) {
+        const r = document.createElement('span');
+        r.className = 'nf-ray';
+        const w = 1 + Math.random() * 6;
+        const c = pool[Math.floor(Math.random() * pool.length)];
+        r.style.left = (Math.random() * 100) + '%';
+        r.style.width = w + 'px';
+        r.style.background = `linear-gradient(to bottom, transparent, ${c} 25%, ${c} 75%, transparent)`;
+        r.style.boxShadow = `0 0 ${6 + w * 2}px ${c}`;
+        r.style.animationDelay = (1.75 + Math.random() * 0.55) + 's';
+        wrap.appendChild(r);
+      }
     })();
 
-    // Active nav highlight on scroll
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-links a[data-section], .mobile-drawer a[data-section]');
-    const navH = 72;
-    function onScroll() {
-      let cur = '';
-      sections.forEach(s => {
-        if (window.scrollY >= s.offsetTop - navH - 10) cur = s.id;
-      });
-      navLinks.forEach(a => a.classList.toggle('active', a.dataset.section === cur));
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-
-    // Smooth scroll for all nav links (desktop + mobile drawer)
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
-      link.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-          const top = target.getBoundingClientRect().top + window.scrollY - navH;
-          window.scrollTo({ top, behavior: 'smooth' });
-        }
-      });
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(finishIntro, 3300);
     });
 
-    // Timeline expand — height computed dynamically so long cards never get clipped
-    function setCardsHeight(cards) {
-      cards.style.maxHeight = cards.scrollHeight + 'px';
+    // ── INFINITE LOOP SLIDER (clones first cards at the end, snaps back invisibly) ──
+    const SLIDER_IDS = ['cw-track', 'explore-track', 'skills-track', 'specials-track'];
+    const sliderState = {};   // current index
+    const loopInfo = {};      // { n: originalCount, looping: bool }
+    const SLIDE_MS = 520;
+
+    function getStepSize(track) {
+      const first = track.firstElementChild;
+      if (!first) return 320;
+      const gap = parseFloat(getComputedStyle(track).gap) || 18;
+      return first.getBoundingClientRect().width + gap;
     }
 
-    function toggleTl(header) {
-      const item = header.closest('.timeline-item');
-      const cards = item.querySelector('.tl-cards');
-      const isOpen = item.classList.contains('open');
+    function visibleCount(track) {
+      const step = getStepSize(track);
+      return Math.max(1, Math.floor((track.parentElement.clientWidth + 10) / step));
+    }
 
-      document.querySelectorAll('.timeline-item.open').forEach(i => {
-        if (i !== item) {
-          i.classList.remove('open');
-          const c = i.querySelector('.tl-cards');
-          c.classList.remove('open');
-          c.style.maxHeight = '0px';
+    function setX(track, idx, animate) {
+      track.style.transition = animate ? '' : 'none';
+      track.style.transform = `translateX(${-(idx * getStepSize(track))}px)`;
+      if (!animate) { void track.offsetWidth; track.style.transition = ''; }
+    }
+
+    function setupLoop(trackId) {
+      const track = document.getElementById(trackId);
+      if (!track) return;
+      track.querySelectorAll('[data-clone]').forEach(c => c.remove());
+      const originals = Array.from(track.children);
+      const n = originals.length;
+      const v = visibleCount(track);
+      const looping = n > v;
+      if (looping) {
+        for (let i = 0; i < Math.min(v, n); i++) {
+          const c = originals[i].cloneNode(true);
+          c.setAttribute('data-clone', '1');
+          c.setAttribute('aria-hidden', 'true');
+          c.classList.remove('searchable', 'search-match', 'search-dimmed');
+          c.querySelectorAll('a,button').forEach(el => el.setAttribute('tabindex', '-1'));
+          track.appendChild(c);
         }
-      });
+      }
+      loopInfo[trackId] = { n, looping };
+      sliderState[trackId] = Math.min(sliderState[trackId] || 0, Math.max(0, n - 1));
+      if (!looping) sliderState[trackId] = 0;
+      setX(track, sliderState[trackId], false);
+      updateSliderDots(trackId);
+    }
 
-      item.classList.toggle('open', !isOpen);
-      cards.classList.toggle('open', !isOpen);
-
-      if (!isOpen) {
-        setCardsHeight(cards);
-      } else {
-        cards.style.maxHeight = '0px';
+    function updateSliderDots(trackId) {
+      const dotsWrap = document.getElementById('dots-' + trackId);
+      const info = loopInfo[trackId];
+      if (!dotsWrap || !info) return;
+      dotsWrap.innerHTML = '';
+      if (!info.looping) return;
+      const cur = (sliderState[trackId] || 0) % info.n;
+      for (let i = 0; i < info.n; i++) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'slide-dot' + (i === cur ? ' active' : '');
+        dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+        dot.onclick = () => goToSlide(trackId, i);
+        dotsWrap.appendChild(dot);
       }
     }
 
-    // Initialize height for any pre-opened timeline item and recompute on resize
-    function initOpenTimelineHeights() {
-      document.querySelectorAll('.timeline-item.open .tl-cards').forEach(setCardsHeight);
-    }
-    window.addEventListener('load', initOpenTimelineHeights);
-    window.addEventListener('resize', initOpenTimelineHeights);
-
-    // Coin flip
-    function flipCoin(wrap) {
-      const coin = wrap.querySelector('.coin');
-      coin.classList.toggle('flipped');
+    function goToSlide(trackId, index) {
+      const track = document.getElementById(trackId);
+      const info = loopInfo[trackId];
+      if (!track || !info) return;
+      const idx = info.looping ? Math.max(0, Math.min(index, info.n - 1)) : 0;
+      sliderState[trackId] = idx;
+      setX(track, idx, true);
+      updateSliderDots(trackId);
     }
 
-    // ── SCROLL REVEAL (Intersection Observer) ──
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          revealObserver.unobserve(entry.target);
+    const sliderBusy = {};
+
+    function slideRow(trackId, delta) {
+      const track = document.getElementById(trackId);
+      const info = loopInfo[trackId];
+      if (!track || !info || !info.looping || sliderBusy[trackId]) return;
+      const n = info.n;
+      let cur = sliderState[trackId] || 0;
+
+      if (delta > 0) {
+        const next = cur + 1;                 // may equal n -> showing the clones
+        sliderState[trackId] = next;
+        sliderBusy[trackId] = true;
+        setX(track, next, true);
+        setTimeout(() => {
+          if (next >= n) {                    // invisible snap back to the real first card
+            sliderState[trackId] = 0;
+            setX(track, 0, false);
+          }
+          sliderBusy[trackId] = false;
+          updateSliderDots(trackId);
+        }, SLIDE_MS + 30);
+        sliderState[trackId] = next;
+        updateSliderDots(trackId);
+      } else {
+        if (cur === 0) {                      // jump to clone position first, then slide back one
+          cur = n;
+          setX(track, n, false);
+        }
+        const prev = cur - 1;
+        sliderState[trackId] = prev;
+        sliderBusy[trackId] = true;
+        requestAnimationFrame(() => setX(track, prev, true));
+        setTimeout(() => { sliderBusy[trackId] = false; }, SLIDE_MS + 30);
+        updateSliderDots(trackId);
+      }
+    }
+
+    SLIDER_IDS.forEach(id => { sliderState[id] = 0; });
+
+    window.addEventListener('load', () => {
+      SLIDER_IDS.forEach(setupLoop);
+    });
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => SLIDER_IDS.forEach(setupLoop), 150);
+    });
+
+    // ── AUTO SLIDE ──
+    const AUTO_MS = 4000;
+    const autoPaused = {};
+    SLIDER_IDS.forEach((id, i) => {
+      const track = document.getElementById(id);
+      if (!track) return;
+      const vp = track.parentElement;
+      const pause = () => { autoPaused[id] = true; };
+      const resume = () => { autoPaused[id] = false; };
+      vp.addEventListener('mouseenter', pause);
+      vp.addEventListener('mouseleave', resume);
+      vp.addEventListener('focusin', pause);
+      vp.addEventListener('focusout', resume);
+      vp.addEventListener('touchstart', pause, { passive: true });
+      vp.addEventListener('touchend', () => setTimeout(resume, 4000), { passive: true });
+      // stagger so rows do not all move at once
+      setTimeout(() => {
+        setInterval(() => {
+          if (autoPaused[id] || document.hidden) return;
+          if (document.getElementById('detail-modal').classList.contains('open')) return;
+          if (document.getElementById('catalog-filter').value.trim()) return;
+          if (!(loopInfo[id] && loopInfo[id].looping)) return;
+          slideRow(id, 1);
+        }, AUTO_MS);
+      }, i * 900);
+    });
+
+    // ── WORKING SEARCH & HIGHLIGHT across SLIDERS ──
+    function handleSearchInput(raw) {
+      const q = raw.trim().toLowerCase();
+      const clearBtn = document.getElementById('search-clear-btn');
+      const banner = document.getElementById('search-banner');
+      const summary = document.getElementById('search-summary-text');
+
+      clearBtn.classList.toggle('visible', q.length > 0);
+
+      document.querySelectorAll('.pill.pill-hit').forEach(p => p.classList.remove('pill-hit'));
+
+      if (!q) {
+        banner.classList.remove('active');
+        document.querySelectorAll('.searchable').forEach(el => {
+          el.classList.remove('search-match', 'search-dimmed');
+        });
+        return;
+      }
+
+      let matchCount = 0;
+      let firstMatch = null;
+
+      document.querySelectorAll('.searchable').forEach(el => {
+        const hay = ((el.dataset.search || '') + ' ' + el.textContent).toLowerCase();
+        const isMatch = hay.includes(q);
+        el.classList.toggle('search-match', isMatch);
+        el.classList.toggle('search-dimmed', !isMatch);
+        if (isMatch) {
+          matchCount++;
+          if (!firstMatch) firstMatch = el;
+          el.querySelectorAll('.pill').forEach(pill => {
+            if (pill.textContent.toLowerCase().includes(q)) {
+              pill.classList.add('pill-hit');
+            }
+          });
         }
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
-    // Single reveal elements
-    document.querySelectorAll('.reveal').forEach(el => {
-      revealObserver.observe(el);
-    });
+      banner.classList.add('active');
+      summary.innerHTML = matchCount > 0
+        ? `Found <strong>${matchCount}</strong> matching item${matchCount === 1 ? '' : 's'} for "<strong>${raw.trim()}</strong>" — press Enter to jump`
+        : `No matches found for "<strong>${raw.trim()}</strong>"`;
 
-    // Stagger containers — observe the container itself
-    document.querySelectorAll('.reveal-stagger').forEach(el => {
-      revealObserver.observe(el);
-    });
+      if (firstMatch) {
+        const parentTrack = firstMatch.closest('.slider-track');
+        if (parentTrack && sliderState[parentTrack.id] !== undefined) {
+          const idx = Array.from(parentTrack.children).indexOf(firstMatch);
+          if (idx >= 0) goToSlide(parentTrack.id, idx);
+        }
+      }
+    }
+
+    function jumpToFirstMatch() {
+      const first = document.querySelector('.searchable.search-match');
+      if (!first) return;
+      const top = first.getBoundingClientRect().top + window.scrollY - 90;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('catalog-filter');
+      input.value = '';
+      handleSearchInput('');
+      input.focus();
+    }
+
+    // ── NAVBAR SCROLLSPY & SMOOTH SCROLL ──
+    const navSections = document.querySelectorAll('header[id], section[id]');
+    const navLinks = document.querySelectorAll('#desktop-nav-links a[data-section], #mobile-drawer a[data-section]');
+
+    function updateActiveNav() {
+      let current = 'home';
+      const scrollPos = window.scrollY + 130;
+      navSections.forEach(sec => {
+        const secTop = sec.getBoundingClientRect().top + window.scrollY;
+        if (scrollPos >= secTop) {
+          current = sec.id;
+        }
+      });
+      if ((window.innerHeight + window.scrollY) >= document.body.scrollHeight - 40) {
+        current = 'profile';
+      }
+      navLinks.forEach(a => a.classList.toggle('active', a.dataset.section === current));
+    }
+
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    window.addEventListener('load', updateActiveNav);
 
     function smoothScrollTo(href) {
       const target = document.querySelector(href);
       if (!target) return;
-      const top = target.getBoundingClientRect().top + window.scrollY - navH;
+      const top = target.getBoundingClientRect().top + window.scrollY - 68;
       window.scrollTo({ top, behavior: 'smooth' });
     }
 
-    function parseMonthYear(value) {
-      const monthMap = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
-      const parts = value.toLowerCase().replace(/\./g, '').split(' ').filter(Boolean);
-      if (parts.length < 2) return null;
-      const month = monthMap[parts[0].slice(0, 3)];
-      const year = parseInt(parts[1], 10);
-      return Number.isInteger(month) && !Number.isNaN(year) ? new Date(year, month, 1) : null;
-    }
-
-    function parseTimelineDuration(text) {
-      const normalized = text.replace(/\u2013|\u2014|-/g, '–').trim();
-      const [startText, endText] = normalized.split('–').map(s => s.trim());
-      const startDate = parseMonthYear(startText);
-      if (!startDate) return 0;
-
-      let endDate;
-      const isPresent = endText && endText.toLowerCase() === 'present';
-      if (isPresent) {
-        endDate = new Date();
-      } else {
-        const parsedEnd = parseMonthYear(endText);
-        if (!parsedEnd) return 0;
-        endDate = new Date(parsedEnd.getFullYear(), parsedEnd.getMonth() + 1, 0);
-      }
-
-      let months = (endDate.getFullYear() - startDate.getFullYear()) * 12 + (endDate.getMonth() - startDate.getMonth());
-      if (endDate.getDate() >= startDate.getDate()) months += 1;
-      if (isPresent && endDate.getDate() === 1) months -= 1;
-      return Math.max(0, months);
-    }
-
-    function updateExperienceStat() {
-      const experienceStat = document.getElementById('experience-stat');
-      if (!experienceStat) return;
-      // Exclude internship roles from experience count
-      const countedItems = Array.from(document.querySelectorAll('.timeline-item')).filter(
-        item => item.dataset.countExperience !== 'false'
-      );
-      const durations = countedItems.map(item => {
-        const dateEl = item.querySelector('.tl-date');
-        return dateEl ? parseTimelineDuration(dateEl.textContent || '') : 0;
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href && href.length > 1 && document.querySelector(href)) {
+          e.preventDefault();
+          smoothScrollTo(href);
+        }
       });
-      const totalMonths = durations.reduce((sum, months) => sum + months, 0);
-      if (totalMonths < 12) {
-        experienceStat.textContent = `${totalMonths} Months`;
-      } else if (totalMonths === 12) {
-        experienceStat.textContent = '1 Year';
-      } else {
-        experienceStat.textContent = `${Math.floor(totalMonths / 12)}+ Years`;
-      }
+    });
+
+    function toggleMobileNav() {
+      document.getElementById('mobile-drawer').classList.toggle('open');
+    }
+    function closeMobileNav() {
+      document.getElementById('mobile-drawer').classList.remove('open');
     }
 
-    updateExperienceStat();
+    // ── THEME TOGGLE ──
+    function toggleTheme() {
+      const h = document.documentElement;
+      const isDark = h.getAttribute('data-theme') === 'dark';
+      h.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+      localStorage.setItem('theme', isDark ? 'light' : 'dark');
+    }
+    (function () {
+      const saved = localStorage.getItem('theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', saved);
+      document.getElementById('theme-icon').textContent = saved === 'light' ? '☀️' : '🌙';
+    })();
 
-    // ── TYPEWRITER EFFECT ──
+    // ── COIN FLIP ──
+    function flipCoin(wrap) {
+      wrap.querySelector('.coin').classList.toggle('flipped');
+    }
+
+    // ── EXPERIENCE STAT ──
+    (function () {
+      const el = document.getElementById('experience-stat');
+      if (!el) return;
+      const start = new Date(2025, 9, 1);
+      const now = new Date();
+      let months = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth()) + 1;
+      months = Math.max(1, months);
+      if (months < 12) el.textContent = `${months} Months`;
+      else if (months === 12) el.textContent = '1 Year';
+      else el.textContent = `${Math.floor(months / 12)}+ Years`;
+    })();
+
+    // ── TYPEWRITER ──
     (function () {
       const phrases = [
         'Backend Engineer · Applied AI',
@@ -2935,63 +2703,167 @@
       ];
       const el = document.getElementById('typewriter-text');
       if (!el) return;
-      let phraseIdx = 0, charIdx = 0, deleting = false;
+      let p = 0, c = 0, del = false;
       function tick() {
-        const current = phrases[phraseIdx];
-        if (deleting) {
-          charIdx--;
-          el.textContent = current.slice(0, charIdx);
-          if (charIdx === 0) {
-            deleting = false;
-            phraseIdx = (phraseIdx + 1) % phrases.length;
-            setTimeout(tick, 400);
+        const cur = phrases[p];
+        if (del) {
+          c--;
+          el.textContent = cur.slice(0, c);
+          if (c === 0) {
+            del = false;
+            p = (p + 1) % phrases.length;
+            setTimeout(tick, 380);
             return;
           }
-          setTimeout(tick, 40);
+          setTimeout(tick, 38);
         } else {
-          charIdx++;
-          el.textContent = current.slice(0, charIdx);
-          if (charIdx === current.length) {
-            deleting = true;
+          c++;
+          el.textContent = cur.slice(0, c);
+          if (c === cur.length) {
+            del = true;
             setTimeout(tick, 2000);
             return;
           }
-          setTimeout(tick, 60);
+          setTimeout(tick, 58);
         }
       }
-      setTimeout(tick, 800);
+      setTimeout(tick, 900);
     })();
 
-    // ── ANIMATED STAT COUNTERS ──
-    function animateCounter(el, target, suffix, duration) {
-      const isFloat = target % 1 !== 0;
-      const start = performance.now();
-      function step(now) {
-        const progress = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        const val = eased * target;
-        el.textContent = (isFloat ? val.toFixed(2) : Math.floor(val)) + suffix;
-        if (progress < 1) requestAnimationFrame(step);
-        else el.textContent = (isFloat ? target.toFixed(2) : target) + suffix;
+    // ── DETAIL MODAL DATA & CONTROLS ──
+    const CATALOG_DETAILS = {
+      'exp-invest': {
+        kicker: 'Continue Watching · E01 · ArrayPointer Pvt. Ltd.',
+        title: 'Investment Operations Platform',
+        subtitle: 'Backend Engineer · Applied AI · Oct 2025 – Present · Pune',
+        summary: 'Multi-tenant backend with query-level data isolation across users, portfolios, and organizations, combining Mutual Fund & PMS portfolio reviews, CRM, task workflows, automated imports, and domain-aware MCP tooling.',
+        bullets: [
+          'Architected a <strong>multi-tenant backend</strong> with query-level data isolation across users, portfolios, and organizations on a shared PostgreSQL schema; added <strong>Redis</strong> session caching and sustained <span class="metric">80%+</span> <strong>Pytest</strong> coverage. Built the end-to-end Dockerized CI/CD pipeline, with a scale plan of one Docker instance per organization.',
+          'Built portfolio review for <strong>Mutual Funds and PMS</strong> with family-level views (a family head sees all members\' data, with member filters), plus client-facing APIs so end clients can view their portfolios and the tasks raised against them.',
+          'Built a <strong>JIRA-style task system</strong> with comments, attachments, and activity tracking, PDF/Excel export, and auto-generated MoM delivered to clients; added <strong>CRM</strong> for clients and leads with dedicated CRM tasks, and three exportable report types (CRM, Task, Employee).',
+          'Automated <strong>InvestWell mutual fund imports</strong> (4 files: Schemes, All ARNs, CAS, Transactions) and PMS data collection using <strong>Playwright</strong> and web scraping, saving <span class="metric">~1.5–2 hrs/week</span> and putting MF and PMS holdings in one client view.',
+          'Built an <strong>NSE rejected-order tracker</strong> (NSE APIs, DB storage, searchable UI, reorder/cancel marking with comments, status, and priority), replacing a <span class="metric">~5-minute</span> manual lookup per order.',
+          'Implemented <strong>5-level RBAC</strong> (User → Role → Feature → Sub-Feature → CRUD action) with session tracking, feature-scoped API keys for future AI integrations, compliance checks (Nominee, KYC, FATCA), certification tracking, <strong>Web Push</strong>, and meeting reminders.',
+          'Set up <strong>Promtail → Loki → Grafana</strong> observability and a domain-specific <strong>MCP server</strong> that exposes platform data to LLM clients using business terminology.'
+        ],
+        stack: ['Flask', 'PostgreSQL', 'Redis', 'Celery', 'Docker', 'GitHub Actions', 'AWS EC2', 'Playwright', 'Grafana', 'Loki', 'Promtail', 'Pytest'],
+        links: []
+      },
+      'exp-exam': {
+        kicker: 'Continue Watching · E02 · ArrayPointer Pvt. Ltd.',
+        title: 'AI Exam Evaluation System + CRM',
+        subtitle: 'Backend Engineer · Applied AI · Oct 2025 – Present',
+        summary: 'Human-in-the-loop AI grading pipeline that evaluates answer sheets, renders teacher-style annotated images, generates per-question feedback, and powers B2B/B2C CRM operations.',
+        bullets: [
+          'Building a <strong>human-in-the-loop AI evaluation system</strong> that grades answer sheets, renders annotated images the way a teacher marks a paper, and generates per-question summaries for students (in development).',
+          'Cut evaluation cost from <span class="metric">₹6–7 to ₹1.20</span> per test (<span class="metric">~80%</span>; 2 input and 2 output images) by analyzing images with <strong>OpenCV</strong> first, sending only the extracted data to the LLM, and having <strong>Pillow</strong> render the annotations from the model\'s instructions, with prompt engineering and batching.',
+          'Built the <strong>CRM</strong> for B2B and B2C customers.'
+        ],
+        stack: ['Python', 'OpenCV', 'Pillow', 'LLM APIs', 'AWS EC2'],
+        links: []
+      },
+      'exp-gov': {
+        kicker: 'Continue Watching · E03 · ArrayPointer Pvt. Ltd.',
+        title: 'Government-Backed Social Platform',
+        subtitle: 'Backend Lead · Oct 2025 – Present',
+        summary: 'Maharashtra Government-related social platform for the NRI community unifying Super-Admin, Government Officials, and General User apps on a single encrypted backend.',
+        bullets: [
+          '<strong>Backend lead</strong> for a Maharashtra Government-related social platform for the NRI community: three applications (Super-Admin, Government Officials, General User) on one shared backend, including a help-request workflow. Set up initial architecture, delegated tasks, led two developers, ran code reviews, and owned deployments.',
+          'Implemented backend <strong>hybrid AES/RSA payload encryption</strong> (client session key unwrapped with the server\'s RSA private key, then used to decrypt requests and encrypt responses), <strong>Redis</strong>-based user- and IP-level rate limiting, and XSS and SQL injection protection.',
+          'Researched and applied <strong>GDPR-driven</strong> design and deployment decisions.',
+          'Built <strong>Firebase OTP verification</strong> with backend token validation (firebase-admin), <strong>Google and Facebook OAuth</strong>, <strong>FCM</strong> push notifications, and LinkedIn-style grouped search across People, Posts, Organizations, and Events.'
+        ],
+        stack: ['FastAPI', 'PostgreSQL', 'Redis', 'Firebase'],
+        links: []
+      },
+      'exp-stock': {
+        kicker: 'Continue Watching · E04 · ArrayPointer Pvt. Ltd.',
+        title: 'Stock Analysis and Decision System',
+        subtitle: 'Backend · Quantitative Analytics · Oct 2025 – Present',
+        summary: 'Automated equity screening and backtesting engine covering 2,100+ Indian equities and ETFs across multi-indicator momentum and all-weather strategies.',
+        bullets: [
+          'Architected the backend and database and built the <strong>daily data-preparation automation</strong> and the <strong>strategy backtesting engine</strong>, implementing the client\'s analysis logic in code.',
+          'Covers <span class="metric">2,100+</span> stocks with up to <span class="metric">5 years</span> of history across Bees, Nifty 500, and Nifty 750 universes; ranks stocks by confidence from <span class="metric">10 indicators</span> (DEMA, RSI, and others) and drives buy/sell strategies for all-weather and momentum modes.'
+        ],
+        stack: ['Python', 'PostgreSQL', 'Automation'],
+        links: []
+      },
+      'exp-lms': {
+        kicker: 'Continue Watching · E05 · ArrayPointer Pvt. Ltd.',
+        title: 'LMS / CMS Platform',
+        subtitle: 'Backend · LMS/CMS · Oct 2025 – Present',
+        summary: 'FastAPI and PostgreSQL learning and content management backend supporting verified onboarding, video streaming, and S3-backed certificates.',
+        bullets: [
+          'Built backend APIs for an <strong>LMS/CMS</strong>: email-verified authentication (<strong>SendGrid</strong>), admin course and student management with <strong>Vimeo</strong> video integration, and student-facing course access and certificate retrieval backed by <strong>AWS S3</strong>.'
+        ],
+        stack: ['FastAPI', 'PostgreSQL', 'SendGrid', 'Vimeo', 'AWS S3'],
+        links: []
+      },
+      'proj-solid': {
+        kicker: 'Explore · Multi-Agent CLI · CI Passing',
+        title: 'SOLID-Agent-Harness — Multi-Agent Code Analysis CLI',
+        subtitle: 'Node.js · LangChain · LangGraph',
+        summary: 'Language-agnostic CLI platform running structured, graph-based LLM workflows for repository analysis, documentation generation, and code quality across six commands and five composite pipelines.',
+        bullets: [
+          'Built a <strong>language-agnostic CLI platform</strong> running structured, graph-based LLM workflows for repository analysis, documentation generation, and code quality: <span class="metric">six commands</span> (audit, bugs, docs, readme, review, explain) plus <span class="metric">five composite workflows</span>.',
+          'Implemented a <strong>critic-loop pattern</strong> per graph (Agent → Critic → conditional retry) that exits on a quality-score threshold or iteration cap, improving reliability over single-pass agent calls.',
+          'Designed composite commands using <strong>LangGraph parallel fan-out</strong> with a barrier-join summary node, running multiple analysis graphs concurrently and synthesizing one executive report.',
+          'Built a <strong>provider-abstraction layer</strong> (OpenAI, Anthropic, Gemini, NVIDIA) swappable without changing graph code, and <strong>registry-driven command dispatch</strong> so a new command ships with a folder and a registry entry alone.'
+        ],
+        stack: ['Node.js', 'LangChain', 'LangGraph'],
+        links: [
+          { label: 'View on GitHub ↗', url: 'https://github.com/Dev-Chitrang/SOLID-Agent-Harness', primary: true },
+          { label: 'CI Workflow ↗', url: 'https://github.com/Dev-Chitrang/SOLID-Agent-Harness/actions/workflows/ci.yml', primary: false }
+        ]
+      },
+      'proj-redis': {
+        kicker: 'Explore · Systems Engineering · Rust & Tokio',
+        title: 'Redis Clone in Rust — Async In-Memory Key-Value Server',
+        subtitle: 'Rust · Tokio · RESP2 · Docker · Python E2E',
+        summary: 'Async TCP in-memory key-value server in Rust implementing RESP2, sharded RwLock concurrency, typed data structures, Pub/Sub, and batched group-commit AOF durability.',
+        bullets: [
+          'Built an <strong>async TCP in-memory key-value server</strong> implementing <strong>RESP2</strong> (pipelined and fragmented frames) over a <span class="metric">64-shard</span> RwLock keyspace with deadlock-free ordered multi-shard locking, sustaining up to <span class="metric">~11.8K write RPS</span> multi-threaded.',
+          'Implemented <strong>typed storage</strong> (String, Hash, List, Set, and a size-augmented AVL-tree SortedSet for <span class="metric">O(log n)</span> rank lookups), lazy plus background TTL expiration, and channel/glob-pattern Pub/Sub.',
+          'Engineered <strong>AOF durability</strong> with startup replay and tail repair, atomic <strong>BGREWRITEAOF</strong> compaction, and a batched group-commit writer (1 ms / 64-op) that raised synchronous always-fsync write throughput <span class="metric">9.37×</span> (up to <span class="metric">1,774 RPS</span> at 50 clients) and cut P99 latency <span class="metric">85.1%</span> (336 ms → 50.1 ms).',
+          'Built a <strong>Python end-to-end suite</strong> (redis-py and raw sockets) validating concurrency and atomicity, plus a <span class="metric">1,080-run</span> redis-benchmark harness sweeping execution modes, client counts, pipeline depths, and AOF policies.'
+        ],
+        stack: ['Rust', 'Tokio', 'RESP2', 'Docker', 'Python (E2E testing)'],
+        links: [
+          { label: 'View on GitHub ↗', url: 'https://github.com/Dev-Chitrang/Redis-In-Rust', primary: true }
+        ]
       }
-      requestAnimationFrame(step);
+    };
+
+    function openModal(key) {
+      const data = CATALOG_DETAILS[key];
+      if (!data) return;
+      document.getElementById('modal-kicker').textContent = data.kicker;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-subtitle').textContent = data.subtitle;
+      document.getElementById('modal-summary').textContent = data.summary;
+
+      document.getElementById('modal-bullets').innerHTML = data.bullets.map(b => `<li>${b}</li>`).join('');
+      document.getElementById('modal-stack').innerHTML = data.stack.map(s => `<span class="stack-chip">${s}</span>`).join('');
+      document.getElementById('modal-links').innerHTML = data.links.map(l =>
+        `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="${l.primary ? 'btn-nf-play' : 'btn-nf-info'}">${l.label}</a>`
+      ).join('');
+
+      document.getElementById('detail-modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
     }
 
-    const statCounterObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        const raw = el.dataset.countTarget;
-        if (!raw) return;
-        const target = parseFloat(raw);
-        const suffix = el.dataset.countSuffix || '';
-        animateCounter(el, target, suffix, 1200);
-        statCounterObserver.unobserve(el);
-      });
-    }, { threshold: 0.5 });
+    function closeModal() {
+      document.getElementById('detail-modal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
 
-    document.querySelectorAll('[data-count-target]').forEach(el => {
-      statCounterObserver.observe(el);
+    document.addEventListener('click', e => {
+      const card = e.target.closest('[data-modal]');
+      if (card) openModal(card.dataset.modal);
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
     });
   </script>
 </body>
